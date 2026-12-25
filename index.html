@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdOps Practice Lab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<style>body{margin:0}*{box-sizing:border-box}
+#skin {
+  --brand: #1a73e8;
+  --brand2: #8ab4f8;
+  --acs: #e8f0fe;
+  --ink: #1f1f1f;
+  --mut: #5f6368;
+  --line: #dadce0;
+  --paper: #ffffff;
+  --canvas: #f6f7f9;
+  position: relative;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+#skin.p-google, #skin.p-ga, #skin.p-dv360 { font-family: Roboto, Arial, sans-serif; }
+#skin.p-amazon, #skin.p-flipkart { font-family: Arial, Helvetica, sans-serif; }
+#skin *, #skin *::before, #skin *::after { box-sizing: border-box; }
+#skin h1, #skin h2, #skin h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+#skin h1 { font-size: 2rem; margin: 0; }
+#skin h2 { font-size: 1.35rem; margin: 0 0 6px; }
+#skin h3 { font-size: 1rem; margin: 14px 0 6px; }
+#skin p { margin: 6px 0; }
+#skin ul { margin: 4px 0 8px; padding-left: 18px; }
+#skin li { margin: 3px 0; }
+#skin button, #skin input, #skin select, #skin textarea { font: inherit; color: inherit; }
+#skin button { cursor: pointer; }
+#skin button:focus-visible, #skin input:focus-visible, #skin select:focus-visible, #skin textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+#skin .mut { color: var(--mut); font-size: 13px; }
+#skin .ok { color: #137333; }
+#skin .bad { color: #c5221f; }
+#skin .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#skin .scroll { overflow-x: auto; max-width: 100%; }
+#skin .panel { max-width: 100%; min-width: 0; }
+
+#skin .prac {
+  position: sticky; top: 0; z-index: 40;
+  height: 28px; display: flex; align-items: center; justify-content: center;
+  background: #1c1e21; color: #f1f3f4;
+  font-size: 12px; letter-spacing: 0.01em;
+}
+#skin .top {
+  position: sticky; top: 28px; z-index: 30;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 56px; padding: 6px 10px;
+  background: var(--paper); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+#skin .iconbtn, #skin .ghost {
+  background: transparent; border: 0; border-radius: 8px; padding: 8px;
+  color: inherit;
+}
+#skin .ghost { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+#skin .iconbtn:hover, #skin .ghost:hover { background: rgba(0,0,0,.06); }
+#skin .brandlock { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#skin .brandlock b { display: block; font-size: 16px; line-height: 1.1; font-weight: 650; }
+#skin .brandlock small { display: block; font-size: 11px; color: var(--mut); font-weight: 500; }
+#skin .srch, #skin input.srch {
+  flex: 1; min-width: 0;
+  background: #f1f3f4; border: 0; border-radius: 999px;
+  padding: 8px 14px; margin: 0; font-size: 13px; color: var(--ink);
+}
+#skin .acct { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#skin .acct b, #skin .acct small { display: block; line-height: 1.2; white-space: nowrap; }
+#skin .acct b { font-size: 13px; }
+#skin .acct small { font-size: 11px; color: var(--mut); }
+#skin .av {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; flex: none;
+}
+#skin .shell { display: flex; min-height: calc(100vh - 84px); align-items: stretch; }
+#skin aside {
+  width: 240px; flex: none; background: var(--paper);
+  border-right: 1px solid var(--line);
+  padding: 8px 8px 28px; overflow: auto;
+}
+#skin aside button.navitem {
+  display: flex; width: 100%; text-align: left; align-items: center; gap: 10px;
+  border: 0; background: transparent; color: inherit;
+  border-radius: 8px; padding: 8px 10px; font-size: 13.5px;
+}
+#skin aside button.navitem.on { background: var(--acs); color: var(--brand); font-weight: 650; }
+#skin .ni { width: 16px; height: 16px; flex: none; }
+#skin .grp {
+  display: block; margin: 16px 10px 4px;
+  font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #80868b; font-weight: 700;
+}
+#skin main { flex: 1; min-width: 0; padding: 16px 18px 48px; background: var(--canvas); }
+#skin .pagehead { margin-bottom: 8px; }
+#skin .pagehead h2 { font-weight: 500; }
+#skin .pagehead .mut { margin: 0; }
+
+#skin .panel, #skin .card {
+  background: var(--paper); border: 1px solid #e3e6ea; border-radius: 8px;
+  padding: 14px 16px; margin: 10px 0;
+}
+#skin .card { max-width: 860px; }
+#skin .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
+#skin .kpi { background: var(--paper); border: 1px solid #e3e6ea; border-radius: 8px; padding: 10px 12px 6px; }
+#skin .kpi span { display: block; font-size: 12px; color: var(--mut); }
+#skin .kpi b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#skin .kpi i { font-style: normal; font-size: 12px; font-weight: 650; }
+#skin .kpi i.up { color: #137333; }
+#skin .kpi i.down { color: #c5221f; }
+#skin .kpi i.up::before { content: "+"; }
+#skin .kpi i.down::before { content: "−"; }
+#skin .spark { width: 100%; height: 40px; display: block; margin-top: 4px; }
+#skin .sparkfill { fill: var(--brand2); opacity: 0.22; }
+
+#skin .tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; }
+#skin .tools button, #skin .actions button, #skin .wizard button, #skin .subnav button, #skin .choices button, #skin .filebtn {
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 6px; padding: 6px 12px; font-size: 13px; line-height: 1.3;
+}
+#skin button.pri { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 650; }
+#skin .tools button.on, #skin .subnav button.on { background: var(--acs); border-color: var(--brand); color: var(--brand); font-weight: 650; }
+#skin .ltabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin-top: 6px; overflow-x: auto; }
+#skin .ltabs button, #skin .wizard button {
+  border: 0; background: transparent; border-radius: 0;
+  border-bottom: 3px solid transparent; padding: 10px 14px; color: #3c4043; white-space: nowrap;
+}
+#skin .ltabs button[aria-pressed="true"], #skin .wizard button[aria-pressed="true"] {
+  background: transparent; color: var(--brand); border-bottom-color: var(--brand); font-weight: 650;
+}
+#skin .wizard { border-bottom: 1px solid var(--line); margin: 4px 0 0; gap: 0; }
+#skin .pill {
+  display: inline-flex; align-items: center; border: 1px solid var(--line);
+  background: var(--paper); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 650;
+}
+#skin .grid-t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+#skin .grid-t th, #skin .grid-t td { padding: 8px 10px; white-space: nowrap; border-bottom: 1px solid #eceff1; }
+#skin .grid-t th {
+  position: sticky; top: 0; z-index: 1; text-align: right;
+  font-size: 12px; font-weight: 500; color: var(--mut); background: #f8f9fa;
+}
+#skin .grid-t td { text-align: right; background: #fff; }
+#skin .grid-t th:nth-child(-n+3), #skin .grid-t td:nth-child(-n+3) { text-align: left; }
+#skin .grid-t tbody tr:hover td { background: #f8fbff; }
+#skin tr.picked td { background: var(--acs); }
+#skin tr.day td { color: var(--mut); background: #fafbfc; font-size: 12px; }
+#skin tr.tot td { font-weight: 650; background: #f8f9fa; }
+#skin tr.isoff .link { color: #80868b; }
+#skin button.link { border: 0; background: none; padding: 0; color: var(--brand); font-weight: 650; text-align: left; }
+#skin input.sw {
+  appearance: none; width: 32px; height: 18px; border-radius: 99px; background: #bdc1c6;
+  position: relative; border: 0; padding: 0; vertical-align: middle; margin: 0;
+}
+#skin input.sw::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+  border-radius: 50%; background: #fff; transition: left 150ms ease;
+}
+#skin input.sw:checked { background: var(--brand); }
+#skin input.sw:checked::after { left: 16px; }
+#skin .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+#skin .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9aa0a6; }
+#skin .st.on::before { background: #1e8e3e; box-shadow: 0 0 0 3px rgba(30,142,62,.15); }
+#skin input.mini, #skin select.mini {
+  width: auto; padding: 6px 8px; font-size: 13px; margin: 0;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+#skin label.f { display: block; margin: 14px 0 0; font-weight: 650; font-size: 13px; }
+#skin input:not([type="checkbox"]):not(.sw):not(.srch):not(.mini),
+#skin select:not(.mini), #skin textarea {
+  width: 100%; margin-top: 4px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+#skin textarea { min-height: 96px; }
+#skin .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#skin .chips label {
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px;
+  font-weight: 500; font-size: 13px; background: #fff;
+}
+#skin .coach {
+  background: #e8f0fe; border: 1px solid #d2e3fc; color: #174ea6;
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; margin: 8px 0 12px;
+}
+#skin .brieflabel { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #80868b; font-weight: 700; }
+#skin .actions { margin-top: 18px; }
+#skin .wizardwrap { max-width: 860px; }
+#skin .empty { padding: 22px 4px; }
+#skin .empty b { display: block; font-size: 15px; margin-bottom: 4px; }
+#skin .empty span { color: var(--mut); white-space: normal; }
+#skin .totals { display: flex; gap: 18px; overflow: auto; padding: 4px 0 8px; }
+#skin .totals span { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mut); }
+#skin .totals b { display: block; font-size: 18px; color: var(--ink); font-weight: 500; letter-spacing: 0; text-transform: none; }
+#skin .subnav, #skin .choices { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#skin .fun { height: 8px; background: var(--brand); margin: 4px 0 12px; border-radius: 99px; }
+#skin .bars { display: flex; gap: 3px; align-items: flex-end; height: 36px; margin: 8px 0; }
+#skin .bars i { flex: 1; background: var(--brand); border-radius: 2px 2px 0 0; display: block; }
+#skin button.okbtn { border-color: #137333; color: #137333; }
+#skin button.badbtn { border-color: #c5221f; color: #c5221f; }
+#skin #found {
+  position: absolute; z-index: 50; left: 250px; right: 280px; top: 86px;
+  background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.12); max-height: 320px; overflow: auto;
+}
+#skin #found:empty { display: none; }
+#skin #found button {
+  display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #eceff1;
+  background: #fff; border-radius: 0; padding: 8px 12px; color: var(--ink);
+}
+#skin #found button:hover { background: #f8f9fa; }
+#skin table:not(.grid-t) { width: 100%; border-collapse: collapse; font-size: 13px; }
+#skin table:not(.grid-t) td, #skin table:not(.grid-t) th { border-bottom: 1px solid #eceff1; padding: 6px 4px; text-align: left; }
+
+#skin .gmark {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-block; flex: none;
+  background: conic-gradient(#ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 5px, #000 5.6px);
+  mask: radial-gradient(circle at 50% 50%, transparent 5px, #000 5.6px);
+}
+#skin .gaico { display: inline-flex; align-items: flex-end; gap: 2px; height: 18px; }
+#skin .gaico i { width: 4px; border-radius: 1px; display: block; }
+#skin .gaico i:nth-child(1) { height: 8px; background: #e37400; }
+#skin .gaico i:nth-child(2) { height: 14px; background: #f9ab00; }
+#skin .gaico i:nth-child(3) { height: 18px; background: #e37400; }
+#skin .gmp { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 16px; height: 16px; }
+#skin .gmp i { display: block; }
+#skin .gmp i:nth-child(1) { background: #4285f4; }
+#skin .gmp i:nth-child(2) { background: #ea4335; }
+#skin .gmp i:nth-child(3) { background: #fbbc05; }
+#skin .gmp i:nth-child(4) { background: #34a853; }
+#skin .mmeta { width: 22px; height: 22px; border-radius: 50%; background: #0668e1; display: inline-block; position: relative; flex: none; }
+#skin .mmeta::before, #skin .mmeta::after { content: ""; position: absolute; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; top: 5px; }
+#skin .mmeta::before { left: 2px; }
+#skin .mmeta::after { right: 2px; }
+#skin .amz { font-weight: 800; color: #e47911; font-size: 22px; line-height: 1; font-family: Arial, sans-serif; }
+#skin .fk {
+  width: 22px; height: 22px; border-radius: 6px; background: #ffe500; color: #2874f0;
+  font-weight: 800; font-style: italic; display: inline-grid; place-items: center; font-family: Arial, sans-serif;
+}
+#skin .ttdm { width: 16px; height: 16px; border-radius: 3px; background: #00a3e0; display: inline-block; box-shadow: inset 0 0 0 4px currentColor; color: transparent; }
+#skin.p-ttd .ttdm { color: #0e1116; }
+
+#skin.p-meta { --brand: #0064e0; --brand2: #4c9aff; --acs: #e7f3ff; --canvas: #f0f2f5; }
+#skin.p-meta aside button.navitem.on { border-radius: 0 8px 8px 0; box-shadow: inset 3px 0 var(--brand); }
+#skin.p-meta .coach { background: #e7f3ff; border-color: #cfe4ff; color: #03336b; }
+#skin.p-google { --brand: #1a73e8; --brand2: #8ab4f8; --acs: #e8f0fe; --canvas: #f8f9fa; }
+#skin.p-google aside button.navitem.on, #skin.p-ga aside button.navitem.on, #skin.p-dv360 aside button.navitem.on {
+  border-radius: 0 18px 18px 0;
+}
+#skin.p-google button.pri, #skin.p-ga button.pri, #skin.p-dv360 button.pri { border-radius: 4px; }
+#skin.p-ga { --brand: #1a73e8; --brand2: #f9ab00; --acs: #e8f0fe; --canvas: #f8f9fa; }
+#skin.p-dv360 { --brand: #1a73e8; --brand2: #34a853; --acs: #e6f4ea; --canvas: #f8f9fa; }
+#skin.p-amazon { --brand: #c45500; --brand2: #ff9900; --acs: #fff4e5; --canvas: #eaeded; }
+#skin.p-amazon .top { background: #131921; color: #fff; border-bottom-color: #232f3e; }
+#skin.p-amazon .brandlock b { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+#skin.p-amazon .brandlock b::after {
+  content: ""; display: block; height: 7px; margin-top: -2px;
+  border-bottom: 2px solid #ff9900; border-radius: 0 0 40px 40px;
+}
+#skin.p-amazon .brandlock small { color: #ddd; }
+#skin.p-amazon input.srch { background: #fff; color: #111; }
+#skin.p-amazon .ghost:hover, #skin.p-amazon .iconbtn:hover { background: rgba(255,255,255,.08); }
+#skin.p-amazon .acct small { color: #ccc; }
+#skin.p-amazon .av { background: #ff9900; color: #111; }
+#skin.p-amazon button.pri { background: #ffd814; border-color: #fcd200; color: #111; }
+#skin.p-amazon button.link { color: #007185; }
+#skin.p-amazon input.sw:checked { background: #067d62; }
+#skin.p-amazon .coach { background: #fff8e8; border-color: #f3d7a1; color: #5c3b00; }
+#skin.p-amazon aside button.navitem.on { background: #fff6e0; color: #b25500; }
+#skin.p-flipkart { --brand: #2874f0; --brand2: #9ec3ff; --acs: #e8f1ff; --canvas: #f1f3f6; }
+#skin.p-flipkart .top { background: #2874f0; color: #fff; border-bottom: 0; }
+#skin.p-flipkart .brandlock b { color: #ffe500; font-style: italic; font-weight: 800; letter-spacing: -0.03em; }
+#skin.p-flipkart .brandlock small, #skin.p-flipkart .acct small { color: rgba(255,255,255,.85); }
+#skin.p-flipkart input.srch { background: #fff; color: #111; }
+#skin.p-flipkart .ghost:hover, #skin.p-flipkart .iconbtn:hover { background: rgba(255,255,255,.12); }
+#skin.p-flipkart .av { background: #ffe500; color: #1c2b33; }
+#skin.p-flipkart button.pri { background: #2874f0; }
+#skin.p-ttd { --brand: #0097d3; --brand2: #7fd4f5; --acs: #e5f6fc; --canvas: #f3f5f7; }
+#skin.p-ttd .top { background: #0e1116; color: #fff; border-bottom: 2px solid #00a3e0; }
+#skin.p-ttd .brandlock small { color: #8ecae6; }
+#skin.p-ttd input.srch { background: #1c2128; color: #fff; border: 1px solid #2a313b; }
+#skin.p-ttd .acct small { color: #b7c0cc; }
+#skin.p-ttd .ghost:hover, #skin.p-ttd .iconbtn:hover { background: rgba(255,255,255,.08); }
+#skin.p-ttd .av { background: #00a3e0; color: #041018; }
+#skin.p-ttd button.pri { background: #00a3e0; border-color: #00a3e0; color: #041018; }
+#skin.p-ttd aside { background: #12161c; color: #d5dbe3; border-right-color: #1e242d; }
+#skin.p-ttd aside button.navitem.on { background: #163544; color: #7fd4f5; }
+#skin.p-ttd .grp { color: #8b97a6; }
+#skin.p-ttd .coach { background: #e7f6fc; border-color: #b9e3f3; color: #084155; }
+
+#skin .lobby { max-width: 1080px; margin: 0 auto; padding: 32px 20px 56px; background: #f4f6f8; min-height: 100vh; }
+#skin .lobby-hero h1 { font-size: 2.4rem; font-weight: 600; letter-spacing: -0.03em; margin: 4px 0 8px; }
+#skin .eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #5f6368; font-weight: 700; }
+#skin .lobby-hero p { max-width: 62ch; color: #3c4043; }
+#skin .lobby-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 22px; }
+#skin .pcard {
+  position: relative; text-align: left; background: #fff; border: 1px solid #e3e6ea;
+  border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px;
+  min-height: 176px; color: #1f1f1f;
+}
+#skin .pcard:hover { border-color: #bdc1c6; }
+#skin .tonebar { position: absolute; left: 16px; right: 16px; top: 0; height: 3px; border-radius: 0 0 3px 3px; }
+#skin .pcard-mark { margin-top: 10px; height: 28px; display: flex; align-items: center; }
+#skin .pcard-name { font-weight: 700; font-size: 16px; }
+#skin .pcard-sub { color: #5f6368; font-size: 13px; min-height: 2.5em; }
+#skin .pcard-meta { color: #3c4043; font-size: 12px; margin-top: auto; }
+#skin .pcard-go { color: #1a73e8; font-size: 13px; font-weight: 700; }
+#skin .lobby-backup {
+  margin-top: 18px; background: #fff; border: 1px solid #e3e6ea; border-radius: 16px;
+  padding: 16px 18px; display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap;
+}
+#skin .lobby-backup h2 { margin: 0 0 4px; font-size: 16px; }
+#skin .filebtn input { display: block; margin-top: 4px; width: auto; font-size: 12px; border: 0; padding: 0; }
+
+#skin.desk .shell { min-width: 1180px; }
+#skin.desk aside { display: block; width: 240px; }
+#skin.desk main { display: block; }
+
+@media (max-width: 800px) {
+  #skin .ghost:not(.exit) { display: none; }
+  #skin .brandlock small, #skin .acct small { display: none; }
+  #skin .acct b { max-width: 88px; overflow: hidden; text-overflow: ellipsis; }
+  #skin aside { display: none; width: 100%; }
+  #skin .shell.open aside { display: block; }
+  #skin .shell.open main { display: none; }
+  #skin .top { flex-wrap: wrap; }
+  #skin input.srch, #skin .srch { order: 8; flex: 1 0 100%; }
+  #skin #found { left: 8px; right: 8px; top: 118px; }
+  #skin .lobby { padding: 20px 14px 40px; }
+  #skin .lobby-hero h1 { font-size: 1.8rem; }
+  #skin main { padding: 12px 12px 36px; }
+  #skin .kpis { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #skin input.sw::after { transition: none; }
+}
+
+/* Mobile and touch fixes */
+#skin { -webkit-text-size-adjust: 100%; overflow-wrap: break-word; }
+#skin button { touch-action: manipulation; }
+@media (max-width: 800px) {
+  #skin input:not([type="checkbox"]):not([type="radio"]), #skin select, #skin textarea { font-size: 16px !important; }
+  #skin:not(.desk) main table:not(.grid-t) { display: block; overflow-x: auto; }
+  #skin:not(.desk) .lobby-grid { grid-template-columns: 1fr; }
+}
+@media (pointer: coarse) {
+  #skin .ghost, #skin .iconbtn, #skin aside button { min-height: 44px; }
+  #skin .iconbtn { min-width: 44px; }
+}
+
+</style></head><body><div id="skin"><div id="app"></div></div>
+<script>
+"use strict";
+/* ---------- field helpers: S=select M=multi N=number T=text A=textarea D=date ---------- */
+const S=(k,l,o,x={})=>({k,l,t:'S',o:o.split('|'),...x});
+const M=(k,l,o,x={})=>({k,l,t:'M',o:o.split('|'),...x});
+const N=(k,l,x={})=>({k,l,t:'N',...x});
+const T=(k,l,x={})=>({k,l,t:'T',...x});
+const A=(k,l,x={})=>({k,l,t:'A',...x});
+const D=(k,l,x={})=>({k,l,t:'D',...x});
+const dates=()=>[D('start','Start date'),D('end','End date')];
+const geo=M('geo','Locations','India|Metro cities|Tier 2 cities|United States|UAE');
+
+const P={
+meta:{name:'Meta Ads',cur:'₹',sub:'Campaign → Ad set → Ad',
+levels:[
+['Campaign',[T('cname','Campaign name'),S('objective','Objective','Awareness|Traffic|Engagement|Leads|App promotion|Sales'),
+ S('budgetType','Budget level','Advantage+ campaign budget|Ad set budget'),N('budget','Daily budget (₹)',{min:100}),
+ S('bid','Bid strategy','Highest volume|Cost per result goal|ROAS goal|Bid cap'),M('special','Special ad category (only if it applies)','Financial products and services|Employment|Housing|Social issues, elections or politics',{opt:1})]],
+['Ad set',[S('location','Conversion location','Website|App|Instant forms|Messaging apps|Not applicable'),
+ S('goal','Performance goal','Maximise reach|Maximise link clicks|Maximise landing page views|Maximise post engagement|Maximise number of leads|Maximise app installs|Maximise number of conversions|Maximise value of conversions'),
+ S('pixelEvent','Conversion event','None|Purchase|Lead|Add to cart|Complete registration'),geo,S('age','Age','18-65+|18-24|25-44|45-65+'),
+ M('audience','Audience','Advantage+ audience|Interests|Website visitors (custom)|Customer list (custom)|Lookalike'),
+ S('placements','Placements','Advantage+ placements|Manual placements'),...dates()]],
+['Ad',[S('format','Format','Single image or video|Carousel'),A('text','Primary text'),T('headline','Headline',{max:40}),
+ S('cta','Call to action','Shop now|Learn more|Sign up|Get quote|Install now|Send message'),T('url','Website URL or app link')]]],
+rules:v=>[
+ [['Sales','Leads','Engagement','App promotion'].includes(v.objective)&&v.placements==='Manual placements','Sales, Leads, Engagement and App promotion are moving to Advantage+ placements only. Use account-level exclusions instead.'],
+ [v.bid==='ROAS goal'&&v.goal!=='Maximise value of conversions','ROAS goal needs the "Maximise value of conversions" performance goal.'],
+ [v.goal&&v.goal.includes('conversions')&&v.pixelEvent==='None','A conversion goal needs a conversion event.']],
+briefs:[
+['Diwali sale for a clothing store','An Indian online clothing store wants purchases from its website at the best return. Budget ₹3,000 a day, shared by the campaign. Audience: India, broad, let Meta find buyers.',
+ {objective:'Sales',budgetType:'Advantage+ campaign budget',budget:3000,location:'Website',goal:['Maximise number of conversions','Maximise value of conversions'],pixelEvent:'Purchase',geo:['India'],audience:['Advantage+ audience'],placements:'Advantage+ placements',cta:'Shop now'}],
+['Coaching institute enquiries','A coaching institute wants student enquiries without a website visit. ₹1,000 a day. Metro cities, age 18-24.',
+ {objective:'Leads',budget:1000,location:'Instant forms',goal:'Maximise number of leads',geo:['Metro cities'],age:'18-24',cta:['Sign up','Learn more','Get quote']}],
+['New café awareness','A café launching in a metro wants as many local people as possible to see it. ₹500 a day.',
+ {objective:'Awareness',budget:500,goal:'Maximise reach',geo:['Metro cities'],cta:'Learn more'}]],
+m:{cpc:9,ctr:1.1,cvr:2.2,aov:1400},
+notes:[['Structure',['Campaign holds the objective and can hold the budget','Ad set holds audience, goal, schedule and placements','Ad holds creative, text, CTA and link']],
+['Objectives',['Six: Awareness, Traffic, Engagement, Leads, App promotion, Sales','Pick the objective from the business result, not from cheap clicks']],
+['Advantage+',['Advantage+ budget, audience and placements let Meta allocate automatically','From late 2026, manual placements are being removed for Sales, Leads, Engagement and App promotion (rollout may vary by account)']],
+['Check before launch',['Pixel / Conversions API event firing','Special ad category declared where needed','UTM parameters on the URL','Avoid frequent big edits during the learning phase']]]},
+
+google:{name:'Google Ads',cur:'₹',sub:'Campaign → Ad group → Ad',
+levels:[
+['Campaign',[S('objective','Objective','Sales|Leads|Website traffic|App promotion|YouTube reach, views and engagements'),
+ S('type','Campaign type','Search|Performance Max|Demand Gen|Display|Video|Shopping|App'),T('cname','Campaign name'),
+ S('bid','Bidding','Maximize clicks|Maximize conversions|Target CPA|Maximize conversion value|Target ROAS|Target impression share'),
+ N('target','Target (CPA in ₹ or ROAS in %)',{opt:1}),N('budget','Average daily budget (₹)',{min:100}),geo,
+ M('networks','Networks (Search only)','Google Search|Search partners|Display Network',{if:['type','Search']}),S('lang','Language','English|Hindi|All languages'),...dates()]],
+['Ad group and targeting',[T('gname','Ad group or asset group name'),
+ A('keywords','Keywords, one per line. [exact] "phrase" broad',{if:['type','Search']}),A('negatives','Negative keywords',{opt:1,if:['type','Search']}),
+ M('audience','Audience signals','In-market|Affinity|Custom segments|Your data (remarketing)|Lookalike segments',{opt:1})]],
+['Ad',[A('headlines','Headlines, one per line (3-15, max 30 characters each)',{lines:[3,15,30]}),A('descs','Descriptions, one per line (2-4, max 90 characters each)',{lines:[2,4,90]}),
+ T('url','Final URL'),M('assets','Assets','Sitelinks|Callouts|Images|Videos|Call|Lead form',{opt:1})]]],
+rules:v=>[
+ [['Target CPA','Target ROAS'].includes(v.bid)&&!v.target,'This bid strategy needs a target value.'],
+ [v.type==='Search'&&(v.networks||[]).includes('Display Network'),'Keep Display Network off in a Search campaign so results stay readable.']],
+briefs:[
+['Plumber leads','A plumbing service wants calls and enquiries from people actively searching in metro cities. ₹800 a day. No target CPA yet. Block job seekers.',
+ {objective:'Leads',type:'Search',bid:'Maximize conversions',budget:800,geo:['Metro cities'],networks:['Google Search'],assets:['Call'],negatives:/job|salary|course|vacanc/i,keywords:/["\[]/}],
+['E-commerce across all of Google','A shoe store with conversion values tracked wants sales across all Google inventory with a 400% return. ₹5,000 a day, India.',
+ {objective:'Sales',type:'Performance Max',bid:'Target ROAS',target:400,budget:5000,geo:['India'],assets:['Images']}],
+['Visual demand creation','A skincare brand wants website traffic from image and video ads on YouTube, Discover and Gmail. ₹2,000 a day.',
+ {objective:'Website traffic',type:'Demand Gen',bid:'Maximize clicks',budget:2000,assets:['Images','Videos']}]],
+m:{cpc:18,ctr:3.5,cvr:4,aov:1800},
+notes:[['Campaign types',['Search: text ads against queries','Performance Max: one campaign across all Google inventory','Demand Gen: visual ads on YouTube, Discover, Gmail and more','Shopping: product feed from Merchant Center']],
+['Match types',['[exact] is tightest, "phrase" keeps the meaning, broad reaches furthest','Pair broad match with Smart Bidding','Review the search terms report and add negatives']],
+['Bidding',['Maximize clicks for traffic','Maximize conversions, then add Target CPA once there is data','Value bidding / Target ROAS needs conversion values','Since August 2026, budget-limited target campaigns aim closer to the stated target']],
+['Check before launch',['Conversion tracking','Location option: presence vs interest','Asset coverage and character limits']]]},
+
+amazon:{name:'Amazon Ads',cur:'₹',sub:'Campaign → Ad group → Targeting',
+levels:[
+['Campaign',[S('type','Ad product','Sponsored Products|Sponsored Brands|Display ads'),T('cname','Campaign name'),N('budget','Daily budget (₹)',{min:100}),...dates(),
+ S('targetingType','Targeting type','Automatic|Manual keyword|Manual product|Audience'),S('bid','Bidding strategy','Dynamic bids - down only|Dynamic bids - up and down|Fixed bids'),
+ N('tos','Top of search adjustment (%)',{opt:1})]],
+['Ad group and products',[T('gname','Ad group name'),A('products','Advertised ASINs, one per line'),N('cpc','Default bid (₹)',{min:1})]],
+['Targeting',[A('keywords','Keywords',{if:['targetingType','Manual keyword']}),M('match','Match types','Broad|Phrase|Exact',{if:['targetingType','Manual keyword']}),
+ A('targets','Target ASINs or categories',{if:['targetingType','Manual product']}),M('audience','Audiences','Views remarketing|Purchases remarketing|In-market|Lifestyle',{if:['targetingType','Audience']}),
+ A('negatives','Negative keywords or products',{opt:1})]]],
+rules:v=>[
+ [v.targetingType==='Automatic'&&v.type!=='Sponsored Products','Automatic targeting in this simulator applies to Sponsored Products.'],
+ [v.type==='Sponsored Brands'&&(v.products||'').trim().split('\n').filter(Boolean).length<3,'A Sponsored Brands collection needs at least 3 products.'],
+ [v.targetingType==='Audience'&&v.type!=='Display ads','Audience targeting belongs to Display ads.']],
+briefs:[
+['Launch and discover keywords','A new water bottle has no search data. Find converting terms safely with ₹500 a day.',
+ {type:'Sponsored Products',targetingType:'Automatic',budget:500,bid:'Dynamic bids - down only'}],
+['Scale proven terms','You harvested winning search terms. Control them tightly, push top of search, ₹1,500 a day.',
+ {type:'Sponsored Products',targetingType:'Manual keyword',match:['Exact'],budget:1500,tos:[10,200]}],
+['Win back viewers','Show ads to shoppers who viewed your product but did not buy. ₹700 a day.',
+ {type:'Display ads',targetingType:'Audience',audience:['Views remarketing'],budget:700}]],
+m:{cpc:11,ctr:0.5,cvr:9,aov:900},
+notes:[['Ad products',['Sponsored Products: single listings, CPC, best first step','Sponsored Brands: brand and product collections, needs brand eligibility','Display ads (formerly Sponsored Display): audiences and product context']],
+['Keyword routine',['Start automatic, read the search term report','Move winners to manual exact, negate them in the auto campaign','Negate terms that spend without orders']],
+['Metrics',['ACOS = ad spend ÷ ad sales','ROAS = ad sales ÷ ad spend','TACOS = ad spend ÷ total sales']],
+['Check before launch',['Listing quality, stock and Featured Offer','Bids that fit your margin']]]},
+
+flipkart:{name:'Flipkart Ads',cur:'₹',sub:'Campaign → Ad group → Targeting',
+levels:[
+['Campaign',[S('type','Campaign type','PLA (Product Listing Ads)|PCA (Product Contextual Ads)'),T('cname','Campaign name'),S('model','Bidding model','CPC|Smart ROI'),
+ N('roi','Target ROI (x)',{if:['model','Smart ROI']}),S('budgetType','Budget type','Total budget|Daily budget'),N('budget','Budget (₹)',{min:1000}),S('pacing','Pacing','Even|As fast as possible'),...dates()]],
+['Products',[T('gname','Ad group name'),A('products','FSNs, one per line'),N('cpc','CPC bid (₹)',{min:1,if:['model','CPC']})]],
+['Placements and keywords',[M('placements','Placements','Home page|Top of search|Rest of search|Top of browse|Rest of browse|Product page'),
+ A('keywords','Keywords (optional, used on search)',{opt:1}),A('negatives','Negative keywords',{opt:1}),T('creative','Banner headline',{if:['type','PCA (Product Contextual Ads)']})]]],
+rules:v=>[
+ [v.type&&v.type.startsWith('PCA')&&(v.placements||[]).includes('Home page'),'In this simulator PCA runs on search, browse and product pages only.'],
+ [v.model==='Smart ROI'&&v.type&&v.type.startsWith('PCA'),'Smart ROI is practised here under PLA.']],
+briefs:[
+['Big sale push','Sell more of a bestselling earphone with strong sales history. Let the system bid for a 5x return. Total budget ₹20,000.',
+ {type:'PLA (Product Listing Ads)',model:'Smart ROI',roi:5,budget:20000,budgetType:'Total budget'}],
+['New listing visibility','A new kurti needs visibility at the top of search with manual bidding. ₹5,000 total, spread evenly.',
+ {type:'PLA (Product Listing Ads)',model:'CPC',budget:5000,pacing:'Even',placements:['Top of search']}],
+['Brand collection','A home brand wants a banner with its range on related product pages. ₹1,000 a day.',
+ {type:'PCA (Product Contextual Ads)',model:'CPC',budgetType:'Daily budget',budget:1000,placements:['Product page']}]],
+m:{cpc:6,ctr:0.8,cvr:5,aov:700},
+notes:[['Formats',['PLA: your listing shown as an ad, CPC or Smart ROI','PCA: banner-style collection of products']],
+['Placements',['Home, search (top and rest), browse (top and rest), product page','Keywords matter on search placements']],
+['Check before launch',['Images, price, rating and delivery promise','Stock for the whole flight','Minimum budget and budget options: confirm in Seller Hub, as they change']]]},
+
+dv360:{name:'DV360',cur:'₹',sub:'Campaign → Insertion order → Line item → Creative',
+levels:[
+['Campaign',[T('cname','Campaign name'),S('objective','Goal','Brand awareness|Online action|Offline action|App installs'),S('kpi','KPI','CPM|Viewability %|CPC|CTR|CPA|CPV|CPCV'),...dates()]],
+['Insertion order',[T('io','Insertion order name'),S('iotype','IO type','Standard|Connected TV and OTT|Digital out of home'),N('budget','Budget (₹)',{min:10000}),S('pacing','Pacing','Even|Ahead|ASAP'),
+ N('freq','Frequency cap (impressions per user per day)')]],
+['Line item',[S('type','Line item type','Display|Video|Audio|YouTube video|Demand Gen|Connected TV'),
+ S('bid','Bid strategy','Fixed bid|Maximize viewable impressions|Maximize clicks|Maximize conversions|Target CPA|Maximize completed views'),N('cpm','Bid or max CPM (₹)',{min:1}),
+ M('inventory','Inventory','Open exchange|Private marketplace deal|Preferred deal|Programmatic guaranteed|YouTube'),geo,
+ M('audience','Audience','First-party|Google audiences|Third-party|Contextual keywords'),M('safety','Brand safety','Digital content labels|Sensitive categories|Verification vendor|Block list'),
+ M('devices','Devices','Desktop|Mobile|Tablet|Connected TV')]],
+['Creative',[T('creative','Creative name'),S('size','Size or format','300x250|728x90|160x600|320x50|16:9 video|Audio spot'),T('url','Landing page URL')]]],
+rules:v=>[
+ [v.type==='Video'&&v.size&&v.size!=='16:9 video','A video line item needs a video creative.'],
+ [v.type==='Audio'&&v.size&&v.size!=='Audio spot','An audio line item needs an audio creative.'],
+ [v.type==='Display'&&['16:9 video','Audio spot'].includes(v.size),'A display line item needs a banner size.']],
+briefs:[
+['Viewable brand reach','A car brand wants viewable display reach, safe placements, 3 impressions per user per day. Budget ₹5,00,000, evenly.',
+ {objective:'Brand awareness',kpi:'Viewability %',budget:500000,pacing:'Even',freq:3,type:'Display',bid:'Maximize viewable impressions',safety:['Digital content labels']}],
+['Guaranteed premium video','A publisher agreed a fixed price and fixed volume video buy. Budget ₹10,00,000, KPI cost per completed view.',
+ {kpi:'CPCV',budget:1000000,type:'Video',inventory:['Programmatic guaranteed'],size:'16:9 video'}],
+['Remarketing for conversions','Bring site visitors back to buy, ₹1,00,000, optimise to conversions.',
+ {objective:'Online action',kpi:'CPA',budget:100000,type:'Display',bid:['Maximize conversions','Target CPA'],audience:['First-party']}]],
+m:{cpc:14,ctr:0.25,cvr:1.5,aov:2500},
+notes:[['Hierarchy',['Partner → Advertiser → Campaign → Insertion order → Line item → Creative','IO controls budget and pacing; line item controls bidding and targeting']],
+['Deals',['Open auction: anyone can bid','Private marketplace: invite-only auction','Preferred deal: fixed price, no commitment','Programmatic guaranteed: fixed price and volume']],
+['Check before launch',['Floodlight tags','Creative approval status','Brand safety and frequency cap','Line items set to Active, not Draft']]]},
+
+ttd:{name:'The Trade Desk',cur:'$',sub:'Campaign → Ad group → Creative',
+levels:[
+['Campaign',[T('cname','Campaign name'),S('channel','Channel','Display|Video|Connected TV|Audio'),S('kpi','Primary KPI','Reach|CPCV|Viewability|CTR|CPA|ROAS'),
+ S('seed','Seed (your most valuable customers)','None|CRM first-party data|Pixel converters|Retail data'),N('budget','Flight budget ($)',{min:100}),N('cap','Daily spend cap ($)'),...dates()]],
+['Ad group',[T('gname','Ad group name'),N('base','Base bid CPM ($)'),N('maxbid','Max bid CPM ($)'),N('freq','Frequency cap per day'),
+ M('audience','Audiences','Seed-based expansion|Retargeting|Third-party segments|Contextual'),M('supply','Supply','Open market|Private marketplace|Programmatic guaranteed|Allow list|Block list'),
+ M('devices','Devices','PC|Mobile|Tablet|TV'),geo,M('factors','Bid factors to adjust','Geography|Device|Time of day|Frequency|Site',{opt:1})]],
+['Creative',[T('creative','Creative name'),S('size','Format','300x250|728x90|16:9 video|Audio spot'),T('url','Click-through URL')]]],
+rules:v=>[
+ [+v.base>+v.maxbid,'Base bid cannot be higher than max bid.'],
+ [+v.cap>+v.budget,'Daily cap is higher than the whole flight budget.'],
+ [v.channel==='Connected TV'&&v.size&&v.size!=='16:9 video','Connected TV needs video.']],
+briefs:[
+['Acquire like your best buyers','A retailer wants new customers who resemble its CRM buyers. Display, $10,000, optimise to CPA.',
+ {channel:'Display',kpi:'CPA',seed:'CRM first-party data',budget:10000,audience:['Seed-based expansion']}],
+['Premium TV reach','A brand wants household reach on streaming TV through private deals. $50,000, 2 per day.',
+ {channel:'Connected TV',kpi:'Reach',budget:50000,freq:2,supply:['Private marketplace'],devices:['TV'],size:'16:9 video'}],
+['Retargeting for return','Retarget site visitors and judge on revenue. $3,000, converters as seed.',
+ {kpi:'ROAS',budget:3000,seed:'Pixel converters',audience:['Retargeting']}]],
+m:{cpc:1.2,ctr:0.2,cvr:1.8,aov:60},
+notes:[['Hierarchy',['Partner → Advertiser → Campaign → Ad group → Creative','Kokai is the current platform experience']],
+['Bidding',['Base bid: the typical CPM you pay for average value','Max bid: the hard ceiling','Bid factors raise or lower the bid for better or worse signals']],
+['Seed and KPI',['The seed describes your best customers and guides relevance','Choose one primary KPI that matches the goal']],
+['Check before launch',['Tracking tags firing','Flight dates and daily cap','Creative approvals and supply lists']]]}
+};
+
+/* ---------- storage ---------- */
+const KEY='adops-lab-v1';
+let mem={};
+try{mem=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+const st=id=>mem[id]??={draft:{},notes:'',missed:[],runs:[],best:{}};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function labRoot(){return window.__labRoot||document}
+function skinEl(){return labRoot().getElementById('skin')||document.body}
+const app=labRoot().getElementById('app');
+let pid=null,tab='build',step=0,brief=0,result=null;
+
+const fields=p=>p.levels.flatMap(l=>l[1]);
+const shown=(f,v)=>!f.if||v[f.if[0]]===f.if[1];
+const empty=x=>x===undefined||x===''||(Array.isArray(x)&&!x.length);
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* ---------- validation and scoring ---------- */
+function validate(p,v){
+  const out=[];
+  for(const f of fields(p)){
+    if(!shown(f,v))continue;
+    const x=v[f.k];
+    if(empty(x)){if(!f.opt)out.push(`${f.l}: missing`);continue}
+    if(f.t==='N'&&!(+x>0))out.push(`${f.l}: enter a number above 0`);
+    else if(f.min&&+x<f.min)out.push(`${f.l}: minimum is ${f.min}`);
+    if(f.max&&x.length>f.max)out.push(`${f.l}: keep within ${f.max} characters`);
+    if(f.lines){const [a,b,c]=f.lines,ls=lines(x);
+      if(ls.length<a||ls.length>b)out.push(`${f.l}: you wrote ${ls.length} lines`);
+      if(ls.some(s=>s.length>c))out.push(`${f.l}: a line is over ${c} characters`)}
+  }
+  if(v.start&&v.end&&v.end<v.start)out.push('End date is before start date');
+  for(const [hit,msg] of p.rules(v))if(hit)out.push(msg);
+  return out;
+}
+function score(p,v){
+  const exp=p.briefs[brief][2];let right=0;const wrong=[];
+  for(const [k,want] of Object.entries(exp)){
+    const f=fields(p).find(f=>f.k===k),got=shown(f,v)?v[k]:undefined;
+    let ok,hint;
+    if(want instanceof RegExp){ok=want.test(got||'');hint=k==='negatives'?'add terms like jobs, salary, course':'use phrase or exact match'}
+    else if(f.t==='M'){ok=want.every(w=>(got||[]).includes(w));hint='include '+want.join(', ')}
+    else if(f.t==='N'){const r=Array.isArray(want);ok=r?+got>=want[0]&&+got<=want[1]:+got===want;hint=r?`use ${want[0]} to ${want[1]}`:`use ${want}`}
+    else{const w=[].concat(want);ok=w.includes(got);hint='choose '+w.join(' or ')}
+    ok?right++:wrong.push(`${f.l}: ${hint}`);
+  }
+  return {pct:Math.round(100*right/Object.keys(exp).length),wrong};
+}
+/* Made-up but consistent delivery numbers for practising analysis */
+function deliver(p,v,quality){
+  const m=p.m,budget=+v.budget||0,daily=v.cap?+v.cap:(p===P.dv360||v.budgetType==='Total budget')?budget/7:budget;
+  return Array.from({length:7},(_,i)=>{
+    const wave=[.86,.93,1,1.04,1.1,1.16,.97][i],q=.5+quality/200;
+    const spend=daily*Math.min(1,.8+i*.04),clicks=Math.round(spend/(m.cpc/q)*wave);
+    const impr=Math.round(clicks/(m.ctr*q/100)),conv=Math.round(clicks*m.cvr*q*wave/100);
+    return {d:i+1,spend,impr,clicks,conv,rev:conv*m.aov};
+  });
+}
+
+/* ---------- skins, coaching, impact levers, curveballs ---------- */
+const SKIN={meta:['#0a4fc4','#4b9bff','M','Ad sets','Ads'],google:['#1a5fc4','#fbbc04','G','Ad groups','Ads'],
+amazon:['#232f3e','#ff9900','A','Ad groups','Targeting'],flipkart:['#1f5fc4','#ffd814','F','Ad groups','Placements'],
+dv360:['#14633f','#34a853','D','Insertion orders','Line items'],ttd:['#101820','#00a5e0','T','Ad groups','Creatives'],ga:['#b45f06','#1a73e8','GA','','']};
+const COACH={
+meta:['The objective tells Meta who to show ads to. Choose the business result you want.','Very narrow audiences raise cost. Give delivery room and use a real conversion event.','The first line and the visual decide whether people stop scrolling.'],
+google:['Campaign type decides where you appear. Bid strategy decides what you pay for.','Group keywords by one theme so each ad can match the search.','Write varied headlines. Repeating one idea limits the combinations.'],
+amazon:['Automatic targeting discovers search terms. Manual targeting controls them.','Advertise listings that are in stock and well reviewed.','Negatives stop repeat spend on terms that never sell.'],
+flipkart:['PLA promotes a listing. PCA shows a collection with a banner.','Price, rating and delivery speed affect whether a click becomes a sale.','Compare placements separately. Top of search usually costs more.'],
+dv360:['Choose the KPI first. It shapes bidding and reporting.','The insertion order holds budget, pacing and frequency.','Each extra targeting layer shrinks the available inventory.','Creative size must match the inventory you are buying.'],
+ttd:['Seed data and KPI guide what the platform values.','Base bid is your normal price. Max bid is the ceiling.','Check formats and click URLs before launch.']};
+const L=(n,...o)=>({n,o});
+const O=(l,m,why)=>({l,m,why});
+const budgetL=L('Daily budget',O('Keep as is',{},''),O('Double it',{b:2,cpm:1.15,cvr:.93},'Extra money reaches costlier, less ready buyers. Volume rises but efficiency usually falls. Raise budgets in steps and watch CPA.'),O('Halve it',{b:.5,cpm:.95,cvr:1.02},'You keep the cheapest opportunities, so efficiency can improve a little while volume drops sharply.'));
+const landingL=L('Landing page or listing',O('Keep as is',{},''),O('Improve it',{cvr:1.3},'More clickers buy, so CPA falls and ROAS rises without paying more for traffic.'),O('Make it worse',{cvr:.65},'Ads can look healthy (same CTR and CPC) while sales fall. Check conversion rate before blaming targeting.'));
+const creativeL=L('Creative',O('Keep as is',{},''),O('Stronger hook',{ctr:1.35},'More people click the same impressions, so CPC drops and you get more traffic for the money.'),O('Tired creative',{ctr:.7,cpm:1.08},'People have seen it too often. CTR falls and costs creep up. Refresh the creative.'));
+const audL=L('Audience',O('Keep as is',{},''),O('Very narrow',{cpm:1.35,cvr:1.1,cap:.3},'Relevance may rise, but a small pool costs more and often cannot spend the budget.'),O('Broader',{cpm:.85,cvr:.92,cap:1.5},'Cheaper reach and more room to scale, with slightly weaker intent.'));
+const bidL=L('Bid or target',O('Keep as is',{},''),O('Bid higher',{cpm:1.25,cvr:1.05,cap:1.3},'You win more and better auctions but pay more for each one.'),O('Bid much lower',{cpm:.75,cvr:.95,cap:.35},'Unit costs fall, but you lose auctions and underspend. Cheap does not help if it does not deliver.'));
+const LEV={
+meta:[budgetL,audL,creativeL,landingL,L('Performance goal',O('Conversions',{},''),O('Link clicks',{cpm:.7,ctr:1.2,cvr:.4},'Meta now finds people who click, not people who buy. CPC looks better and CPA gets much worse.'))],
+google:[budgetL,L('Keyword match',O('Phrase',{},''),O('Exact only',{cpm:1.12,ctr:1.2,cvr:1.15,cap:.5},'Tighter searches convert better but there are fewer of them.'),O('Broad with no negatives',{cpm:.85,ctr:.75,cvr:.65,cap:1.8},'You appear for loosely related searches. Volume grows and waste grows too.')),bidL,creativeL,landingL],
+amazon:[budgetL,bidL,L('Targeting',O('Manual exact',{},''),O('Automatic',{cpm:.85,ctr:.85,cvr:.8,cap:1.5},'Good for discovering terms, less efficient than proven exact terms.')),L('Negative keywords',O('Maintained',{},''),O('None added',{ctr:.85,cvr:.75},'Irrelevant terms keep spending without orders, so ACOS rises.')),landingL],
+flipkart:[budgetL,bidL,L('Placement focus',O('All placements',{},''),O('Top of search',{cpm:1.4,ctr:1.5,cvr:1.1,cap:.6},'High visibility and intent at a higher price with less inventory.')),L('Price and offer',O('Keep as is',{},''),O('Better deal',{ctr:1.15,cvr:1.3},'A sharper price lifts both clicks and orders. Check your margin too.'),O('Higher price',{ctr:.9,cvr:.7},'Shoppers compare side by side, so conversion falls quickly.')),landingL],
+dv360:[budgetL,bidL,L('Inventory',O('Open auction',{},''),O('Private deal',{cpm:1.4,ctr:1.15,cvr:1.1,cap:.6},'Better known placements at a higher CPM with less scale.')),L('Frequency cap',O('3 per day',{},''),O('1 per day',{ctr:1.15,cap:.7},'Less repetition and more unique people, but less room to spend.'),O('No cap',{ctr:.65,cvr:.8,cap:1.5},'The same users see the ad again and again. Delivery is easy and response drops.')),L('Brand safety',O('Standard',{},''),O('Very strict',{cpm:1.2,cap:.4},'Blocking too much removes inventory and causes underpacing.')),creativeL],
+ttd:[budgetL,bidL,audL,L('Supply',O('Open market',{},''),O('Private marketplace',{cpm:1.4,ctr:1.1,cvr:1.1,cap:.6},'More control over where ads run, at a higher price and lower scale.')),L('Frequency cap',O('2 per day',{},''),O('No cap',{ctr:.65,cvr:.8,cap:1.5},'Repeated exposure wastes budget on the same people.')),creativeL]};
+const C=(q,o,a,why)=>({q,o,a,why});
+const CURVE={
+meta:[C('CPA rose 40% this week. Frequency went from 1.8 to 4.5 and CTR halved.',['Raise the budget','Refresh creative and widen the audience','Switch the objective to Traffic'],1,'High frequency with falling CTR points to fatigue.'),C('A campaign launched yesterday has a high CPA on very few conversions.',['Let it gather data before editing','Edit budget, audience and creative now','Delete it'],0,'Early numbers are noisy, and big edits can restart learning.')],
+google:[C('Search spend doubled, mostly on unrelated searches. Broad match is on.',['Add negatives from the search terms report and tighten matching','Increase Target CPA','Add more broad keywords'],0,'Cut the irrelevant queries at their source.'),C('A Target CPA campaign barely spends. The target is far below recent actual CPA.',['Lower the target further','Raise the target toward recent actual CPA','Change the ad copy'],1,'An unrealistic target stops the system from entering auctions.')],
+amazon:[C('ACOS is 65% and your break-even is 30%. Two search terms spend with zero orders.',['Negate those terms and lower weak bids','Raise all bids','Add a top of search boost'],0,'Stop the waste first.'),C('Sales stopped suddenly and the product is out of stock.',['Raise bids','Pause ads and restock','Add keywords'],1,'Ads cannot sell an unavailable product.')],
+flipkart:[C('Lots of clicks, few orders. A competitor cut their price yesterday.',['Review price, rating and delivery promise','Double the budget','Add more placements'],0,'The click is fine. The offer is losing the sale.'),C('The big sale starts tomorrow and your daily budget runs out by noon.',['Do nothing','Plan a higher budget on terms and placements that already return well','Bid higher everywhere'],1,'Add money where return is proven.')],
+dv360:[C('The line item has delivered 20% of expected spend. Targeting has many layers and a low bid.',['Add another audience layer','Loosen targeting and review the bid','Pause the campaign'],1,'Underpacing usually means too little eligible inventory or too low a bid.'),C('CTR is unusually high from a few unknown apps and nobody converts.',['Move more budget there','Exclude those apps and check verification data','Raise the CPM'],1,'This pattern suggests accidental or invalid clicks.')],
+ttd:[C('A flight is at 50% of time and 20% of spend. Max bid equals base bid.',['Lower base bid','Give a higher max bid and check restrictive settings','End the flight'],1,'Room between base and max lets you win valuable impressions.'),C('Connected TV reach is flat while frequency keeps climbing.',['Tighten the frequency cap and add supply','Raise the cap','Remove TV devices'],0,'Spread budget to new households.')]};
+
+/* ---------- views ---------- */
+let open=null,lab={},guess='';
+function home(){
+  return `<h1 style="margin-top:16px">AdOps Practice Lab</h1><p class="mut">Unofficial training simulator. Not affiliated with any platform. No real ads, money or data. Screens are simplified look-alikes.</p>
+  <div class="grid">${Object.entries(P).map(([id,p])=>{const s=st(id),k=SKIN[id];
+   return `<button class="card" data-go="${id}" style="--brand:${k[0]}"><span class="tile">${k[2]}</span><br><b>${p.name}</b><div class="mut">${Object.keys(s.best).length}/3 tasks · ${s.missed.length} to revise</div></button>`}).join('')}</div>
+  <div class="card"><h3>Backup</h3><p class="mut">Progress and notes are saved in this browser only.</p><div class="row"><button data-act="export">Download backup</button><label>Restore <input type="file" id="imp" accept=".json"></label></div></div>`;
+}
+function field(f,v){
+  const x=v[f.k],id='f_'+f.k;
+  if(f.t==='M')return `<div class="f"><label class="f">${esc(f.l)}</label><div class="chips">${f.o.map(o=>`<label><input type="checkbox" data-k="${f.k}" value="${esc(o)}" ${(x||[]).includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}</div></div>`;
+  let c;
+  if(f.t==='S')c=`<select id="${id}" data-k="${f.k}"><option value="">Select…</option>${f.o.map(o=>`<option ${x===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else if(f.t==='A')c=`<textarea id="${id}" data-k="${f.k}">${esc(x)}</textarea>`;
+  else c=`<input id="${id}" data-k="${f.k}" type="${{N:'number',D:'date',T:'text'}[f.t]}" value="${esc(x)}">`;
+  return `<label class="f" for="${id}">${esc(f.l)}${f.opt?' <span class="mut">(optional)</span>':''}</label>${c}`;
+}
+const fmt=(c,n)=>c+n.toLocaleString(c==='$'?'en-US':'en-IN',{maximumFractionDigits:2});
+const total=r=>r.days.reduce((a,d)=>{for(const k of ['spend','impr','clicks','conv','rev'])a[k]+=d[k];return a},{spend:0,impr:0,clicks:0,conv:0,rev:0});
+const div=(a,b)=>b?a/b:0;
+function build(p,s){
+  const v=s.draft,[title,fs]=p.levels[step],b=p.briefs[brief];
+  return `<div class="card brief"><div class="brieflabel">Client brief</div><label class="f" for="brief">Choose a task</label><select id="brief">${p.briefs.map((x,i)=>`<option value="${i}" ${i===brief?'selected':''}>${esc(x[0])}${s.best[i]!==undefined?` · best ${s.best[i]}%`:''}</option>`).join('')}</select><p>${esc(b[1])}</p></div>
+  <div class="row tabs wizard" role="tablist">${p.levels.map((l,i)=>`<button data-step="${i}" aria-pressed="${i===step}">${i+1}. ${l[0]}</button>`).join('')}</div>
+  <div class="card formcard"><h2>${title}</h2><div class="coach"><b>Coach.</b> ${COACH[pid][step]||''}</div>${fs.filter(f=>shown(f,v)).map(f=>field(f,v)).join('')}
+  <div class="row actions">${step?'<button data-step="'+(step-1)+'">Back</button>':''}${step<p.levels.length-1?'<button class="pri" data-step="'+(step+1)+'">Continue</button>':'<button class="pri" data-act="launch">'+({meta:'Publish',google:'Create campaign',amazon:'Launch campaign',flipkart:'Submit',dv360:'Activate',ttd:'Launch'}[pid]||'Publish')+'</button>'}<button data-act="clear">Clear</button></div></div>
+  <div id="result">${result||''}</div>`;
+}
+function manager(p,s){
+  const k=SKIN[pid],c=p.cur,lv=step>2?0:step;
+  const names=r=>lv===0?r.name:lv===1?(pid==='dv360'?r.v?.io:r.v?.gname)||r.name:(pid==='dv360'?r.v?.gname||r.v?.type:r.v?.creative||r.v?.headline||r.v?.gname)||r.name;
+  const rows=s.runs.map((r,i)=>{const t=total(r);return `<tr><td><input type="checkbox" data-on="${i}" aria-label="Active" ${r.off?'':'checked'}></td><td><button class="link" data-open="${i}">${esc(names(r))}</button></td><td>${r.off?'Paused':'Active'}</td><td>${fmt(c,Math.round(t.spend))}</td><td>${t.impr}</td><td>${(100*div(t.clicks,t.impr)).toFixed(2)}%</td><td>${fmt(c,div(t.spend,t.clicks))}</td><td>${t.conv}</td><td>${t.conv?fmt(c,t.spend/t.conv):'-'}</td><td>${div(t.rev,t.spend).toFixed(2)}x</td></tr>`}).join('');
+  let detail='';const r=s.runs[open];
+  if(r){const t=total(r);detail=`<div class="card"><h2>${esc(r.name)}</h2><div class="mut">${esc(r.task)} · setup score ${r.pct}% · simulated 7 days</div><p>CPM ${fmt(c,1000*div(t.spend,t.impr))} · CVR ${(100*div(t.conv,t.clicks)).toFixed(2)}% · Revenue ${fmt(c,t.rev)}</p><div class="scroll"><table><tr><th>Day</th><th>Spend</th><th>Clicks</th><th>Conv.</th></tr>${r.days.map(d=>`<tr><td>${d.d}</td><td>${fmt(c,Math.round(d.spend))}</td><td>${d.clicks}</td><td>${d.conv}</td></tr>`).join('')}</table></div></div>`}
+  return `<div class="row" style="margin-top:12px"><button class="pri" data-act="create">+ Create</button></div>
+  <div class="row tabs" style="margin-top:10px">${['Campaigns',k[3],k[4]].map((n,i)=>`<button data-step="${i}" aria-pressed="${i===lv}">${n}</button>`).join('')}</div>
+  <div class="card scroll"><table><tr><th>On</th><th>Name</th><th>Delivery</th><th>Spend</th><th>Impr.</th><th>CTR</th><th>CPC</th><th>Conv.</th><th>CPA</th><th>ROAS</th></tr>${rows||'<tr><td colspan="10">No campaigns yet. Tap + Create.</td></tr>'}</table></div>${detail}`;
+}
+/* One-change model: illustrative, for direction and reasoning only */
+const BASE={meta:3000,google:2000,amazon:1000,flipkart:1000,dv360:20000,ttd:500};
+function sim(p,m={}){
+  const budget=BASE[pid]*(m.b||1),spend=Math.min(budget,BASE[pid]*1.8*(m.cap||1));
+  const cpm=p.m.cpc*p.m.ctr*10*(m.cpm||1),impr=spend/cpm*1000,clicks=impr*p.m.ctr/100*(m.ctr||1),conv=clicks*p.m.cvr/100*(m.cvr||1);
+  return {budget,spend,impr,cpm,clicks,ctr:100*clicks/impr,cpc:spend/clicks,conv,cpa:spend/conv,roas:conv*p.m.aov/spend};
+}
+function impact(p){
+  const li=lab.l||0,oi=lab.o||0,lever=LEV[pid][li],opt=lever.o[oi],x=sim(p),y=sim(p,opt.m),c=p.cur;
+  const row=(n,k,good,money,suf='')=>{const d=100*(y[k]/x[k]-1),f=z=>money?fmt(c,+z.toFixed(2)):(+z.toFixed(k==='roas'||k==='ctr'?2:0))+suf;
+    return `<tr><td>${n}</td><td>${f(x[k])}</td><td>${f(y[k])}</td><td class="${Math.abs(d)<.5||!good?'':(d*good>0?'up':'down')}">${Math.abs(d)<.5?'0%':(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(0)+'%'}</td></tr>`};
+  const d=y.cpa/x.cpa-1,truth=Math.abs(d)<.03?'same':d>0?'up':'down',show=oi&&guess;
+  return `<div class="card"><h2>Impact Lab: change one thing</h2><p class="mut">Everything else stays the same. Pick a setting, predict, then see why.</p>
+  <label class="f" for="lever">Setting</label><select id="lever">${LEV[pid].map((l,i)=>`<option value="${i}" ${i===li?'selected':''}>${l.n}</option>`).join('')}</select>
+  <label class="f" for="change">Change</label><select id="change">${lever.o.map((o,i)=>`<option value="${i}" ${i===oi?'selected':''}>${o.l}</option>`).join('')}</select>
+  ${oi&&!guess?`<h3>Predict: what happens to CPA?</h3><div class="row">${[['up','Goes up'],['down','Goes down'],['same','About the same']].map(g=>`<button data-guess="${g[0]}">${g[1]}</button>`).join('')}</div>`:''}</div>
+  ${show?`<div class="card"><p class="${guess===truth?'ok':'bad'}"><b>${guess===truth?'Correct prediction.':'Not quite.'}</b></p><div class="scroll"><table><tr><th>7-day basis: 1 day</th><th>Before</th><th>After</th><th>Change</th></tr>
+  ${row('Budget','budget',0,1)}${row('Spend','spend',0,1)}${row('Impressions','impr',1)}${row('CPM','cpm',-1,1)}${row('Clicks','clicks',1)}${row('CTR','ctr',1,0,'%')}${row('CPC','cpc',-1,1)}${row('Conversions','conv',1)}${row('CPA','cpa',-1,1)}${row('ROAS','roas',1,0,'x')}</table></div>
+  <h3>Why</h3><p>${opt.why}</p>${y.spend<y.budget*.98?'<p class="bad">Underpacing: the budget cannot be fully spent.</p>':''}<button data-act="lesson">Save lesson to notes</button></div>`:''}
+  <p class="mut">A simplified teaching model with made-up numbers. Real results depend on your account, market and data.</p>`.replace('7-day basis: 1 day','Per day');
+}
+function curve(p,s){
+  return (pid==='ga'?GCURVE:CURVE[pid]).map((q,i)=>{const got=(s.curve||{})[i];return `<div class="card"><h3>Curveball ${i+1}</h3><p>${q.q}</p>${q.o.map((o,j)=>`<p><button data-curve="${i}" data-ans="${j}" class="${got===j?(j===q.a?'okbtn':'badbtn'):''}">${got===j?(j===q.a?'Correct · ':'Not this · '):''}${o}</button></p>`).join('')}${got===undefined?'':`<p class="${got===q.a?'ok':'bad'}">${got===q.a?'Right. '+q.why:'Try again. This one is saved under Notes.'}</p>`}</div>`}).join('');
+}
+function notes(p,s){
+  return `<div class="card"><h2>To revise</h2>${s.missed.length?`<p class="mut">Added when you miss something. Tick once relearned.</p>${s.missed.map((m,i)=>`<div><label><input type="checkbox" data-done="${i}"> ${esc(m)}</label></div>`).join('')}`:'<p class="mut">Nothing pending.</p>'}</div>
+  <div class="card"><h2>My notes</h2><textarea id="mynotes" style="min-height:160px" placeholder="Write what you want to remember…">${esc(s.notes)}</textarea><p class="mut">Saves as you type.</p></div>
+  <div class="card"><h2>${p.name} cheat sheet</h2>${p.notes.map(([h,l])=>`<h3>${h}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}<p class="mut">Checked December 2026. Platforms change often, so confirm in official help pages.</p></div>`;
+}
+function render(){
+  if(!pid){app.innerHTML=home();return}
+  const p=P[pid],s=st(pid),k=SKIN[pid];
+  app.style.setProperty('--brand',k[0]);app.style.setProperty('--brand2',k[1]);
+  app.innerHTML=`<div class="bar"><button data-go="">←</button><div><b>${p.name} practice</b><span>Unofficial simulator · no real ads or money</span></div></div>
+  <div class="nav">${[['manage','Manager'],['impact','Impact Lab'],['curve','Curveballs'],['notes','Notes'+(s.missed.length?` (${s.missed.length})`:'')]].map(([key,l])=>`<button data-tab="${key}" aria-pressed="${tab===key||(tab==='build'&&key==='manage')}">${l}</button>`).join('')}</div>
+  ${({build:()=>build(p,s),manage:()=>manager(p,s),impact:()=>impact(p),curve:()=>curve(p,s),notes:()=>notes(p,s)})[tab]()}`;
+}
+function launch(){
+  const p=P[pid],s=st(pid),v=s.draft,errs=validate(p,v),{pct,wrong}=score(p,v),task=p.briefs[brief][0];
+  s.best[brief]=Math.max(pct,s.best[brief]||0);
+  for(const x of [...errs,...wrong]){const m=`${task} → ${x}`;if(!s.missed.includes(m))s.missed.push(m)}
+  const list=(h,l,c)=>l.length?`<h3 class="${c}">${h}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  if(!errs.length){s.runs.push({name:v.cname,task,pct,v:{...v},days:deliver(p,v,pct)});s.runs=s.runs.slice(-8)}
+  result=`<div class="card"><h2>Score: ${pct}%</h2>${list('Fix these before it can publish',errs,'bad')}${list('Does not match the brief',wrong,'bad')}
+  ${errs.length?'':`<p class="ok">Saved in this practice account. Nothing was sent to a live ad platform.</p><button class="pri" data-act="done">Open in the table</button>`}${errs.length+wrong.length?'<p class="mut">Missed items are saved under Notes.</p>':''}</div>`;
+  save();render();labRoot().getElementById('result').scrollIntoView();
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;let keep=false;
+  if('go' in d){pid=d.go||null;tab='manage';step=0;brief=0;result=null;open=null;lab={};guess=''}
+  else if(d.tab){tab=d.tab;step=0}
+  else if(d.step!==undefined){step=+d.step;keep=tab==='manage'}
+  else if(d.open!==undefined){open=+d.open;keep=true}
+  else if(d.guess){guess=d.guess;keep=true}
+  else if(d.curve!==undefined){const s=st(pid),q=(pid==='ga'?GCURVE:CURVE[pid])[+d.curve],j=+d.ans;(s.curve??={})[d.curve]=j;
+    if(j!==q.a){const m=`Curveball → ${q.q} Answer: ${q.o[q.a]}. ${q.why}`;if(!s.missed.includes(m))s.missed.push(m)}save();keep=true}
+  else if(d.act==='create'){tab='build';step=0;result=null;st(pid).draft={};save()}
+  else if(d.act==='done'){tab='manage';step=0;open=st(pid).runs.length-1}
+  else if(d.act==='launch')return launch();
+  else if(d.act==='clear'){st(pid).draft={};result=null;step=0;save()}
+  else if(d.act==='lesson'){const s=st(pid),l=LEV[pid][lab.l||0],o=l.o[lab.o||0],t=`${l.n} → ${o.l}: ${o.why}`;if(!s.notes.includes(t))s.notes+=(s.notes?'\n':'')+t;save();b.textContent='Saved ✓';return}
+  else if(d.act==='export'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(mem)],{type:'application/json'}));a.download='adops-backup.json';document.body.appendChild(a);a.click();a.remove();return}
+  else return;
+  const y=scrollY;render();scrollTo(0,keep?y:0);
+});
+app.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='mynotes'){st(pid).notes=t.value;save();return}
+  const k=t.dataset.k;if(!k)return;const v=st(pid).draft;
+  if(t.type==='checkbox'){const set=new Set(v[k]||[]);t.checked?set.add(t.value):set.delete(t.value);v[k]=[...set]}
+  else v[k]=t.value;
+  save();
+});
+app.addEventListener('change',e=>{
+  const t=e.target,y=scrollY;
+  if(t.id==='brief'){brief=+t.value;st(pid).draft={};step=0;result=null;save();render()}
+  else if(t.id==='lever'){lab={l:+t.value,o:0};guess='';render()}
+  else if(t.id==='change'){lab.o=+t.value;guess='';render()}
+  else if(t.dataset.on!==undefined){st(pid).runs[+t.dataset.on].off=!t.checked;save();render();scrollTo(0,y)}
+  else if(t.dataset.done!==undefined){st(pid).missed.splice(+t.dataset.done,1);save();render()}
+  else if(t.tagName==='SELECT'&&tab==='build'&&fields(P[pid]).some(f=>f.if&&f.if[0]===t.dataset.k)){render();scrollTo(0,y)}
+  else if(t.id==='imp'&&t.files[0]){t.files[0].text().then(x=>{
+    try{const o=JSON.parse(x);for(const id of [...Object.keys(P),'ga']){const s=o[id];if(s&&Array.isArray(s.missed)&&Array.isArray(s.runs)&&s.draft&&s.best)mem[id]=s}save();render()}
+    catch(err){alert('That file is not a valid backup.')}})}
+});
+
+</script>
+<script>
+/* ================= platform-style screens ================= */
+const NAV={
+meta:[['',['Account overview','*Campaigns','Ads Reporting','Audiences','Advertising settings','Billing & payments','Events Manager','All tools','Help']]],
+google:[['Campaigns',['Overview','Recommendations','Insights and reports','*Campaigns','*Ad groups','*Ads','Assets','Keywords','Audiences']],['Goals',['Conversions','Measurement']],['Tools',['Keyword Planner','Shared library','Data manager','Bulk actions']],['',['Billing','Admin']]],
+amazon:[['',['*Campaign manager','Drafts','Measurement and reporting','Brand content','Audiences','Billing','Settings']]],
+flipkart:[['',['Dashboard','*Campaigns','Reports','Recommendations','Creatives','Payments','Help']]],
+dv360:[['',['*Campaign','Inventory','Campaign settings','History','Creatives','Audiences','Resources']]],
+ttd:[['',['Preferences','*Campaigns','RTB Ad Groups','Measurement Integrations','Brand Lift']]]};
+const INFO={
+'Account overview':'Account-level summary of spend, results and alerts.','Ads Reporting':'Build custom reports with breakdowns, then export or schedule them.','Audiences':'Create and manage custom, remarketing and lookalike audiences.','Advertising settings':'Account-wide controls such as audience and placement exclusions.','Billing & payments':'Payment method, invoices and spending limit.','Events Manager':'Check Pixel and Conversions API events, match quality and errors.','All tools':'Every other tool in the account.','Help':'Help articles and support.',
+'Overview':'Trends and highlights for the selected campaigns.','Recommendations':'Suggested changes and optimisation score. Review each before applying.','Insights and reports':'Search terms, auction insights, when and where ads showed, and report editor.','Assets':'Sitelinks, callouts, images and other assets.','Keywords':'Search keywords, negatives and search terms.','Conversions':'Create and check conversion actions.','Measurement':'Attribution and lift measurement.','Keyword Planner':'Keyword ideas and forecasts.','Shared library':'Shared negative lists, audiences and bid strategies.','Data manager':'Connect first-party data sources.','Bulk actions':'Uploads, rules and scripts.','Billing':'Payments, invoices and promotions.','Admin':'Account access, security and settings.',
+'Drafts':'Campaigns saved but not launched.','Measurement and reporting':'Search term, targeting, placement and advertised product reports.','Brand content':'Stores, posts and creative assets.','Settings':'Account, users and portfolio settings.',
+'Dashboard':'Overall ad performance at a glance.','Reports':'Downloadable campaign, keyword, placement and product reports.','Creatives':'Banner and creative library with approval status.','Payments':'Ad wallet, credits and billing.',
+'Inventory':'Deals, packages and inventory sources.','Campaign settings':'Goal, KPI, flight dates and campaign-level targeting.','History':'Change log showing who changed what and when.','Resources':'Shared targeting templates, block lists and Floodlight.',
+'Preferences':'Advertiser-level defaults.','RTB Ad Groups':'All ad groups in one list.','Measurement Integrations':'Third-party verification and measurement partners.','Brand Lift':'Brand lift study setup and results.'};
+const SHORT={meta:'Meta Ads Manager',google:'Google Ads',amazon:'Amazon Ads',flipkart:'Flipkart Ads',dv360:'Display & Video 360',ttd:'theTradeDesk',ga:'Analytics'};
+let chan='ALL',page=null,sel=new Set(),range=7,cols=0,byDay=false,chartOn=true,q='',menu=false,msg='',wide=false,filt='All';
+const U=(x,l,cls='')=>`<button class="${cls}" data-x="${x}">${l}</button>`;
+const HINT=[['A/B test','ab'],['Opportunity','score'],['Discard','discard'],['Review and publish','publish'],['Create a view','view']];
+const hint=(l,t)=>`<button data-flow="${(HINT.find(h=>l.includes(h[0]))||['','help'])[1]}">${l}</button>`;
+const spark=(a,b)=>{const max=Math.max(1,...a,...(b||[]));const X=x=>x.map((n,i)=>[(i*100/Math.max(1,x.length-1)),(38-32*n/max)]);
+  const line=x=>X(x).map(p=>p.map(n=>+n.toFixed(2)).join(',')).join(' ');
+  const area=X(a);const poly=[`0,40`,...area.map(p=>p.map(n=>+n.toFixed(2)).join(',')),`100,40`].join(' ');
+  return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="spark"><polygon points="${poly}" class="sparkfill"/><polyline points="${line(a)}" fill="none" stroke="var(--brand2)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${b?`<polyline points="${line(b)}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2.5 2" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`:''}</svg>`;};
+const rowsOf=s=>s.runs.map((r,i)=>({r,i,days:r.days.slice(-range)})).filter(x=>x.r.name.toLowerCase().includes(q.toLowerCase())&&(filt==='All'||(filt==='Active'?!x.r.off:x.r.off))&&(pid!=='ttd'||chan==='ALL'||(x.r.v?.channel||'').toUpperCase()===chan));
+const sum=days=>total({days});
+
+function metrics(p,r,t){
+  const c=p.cur,m=n=>fmt(c,Math.round(n*100)/100),ctr=(100*div(t.clicks,t.impr)).toFixed(2)+'%',cpc=m(div(t.spend,t.clicks)),cpm=m(1000*div(t.spend,t.impr)),cpa=t.conv?m(t.spend/t.conv):'—',roas=div(t.rev,t.spend).toFixed(2),
+    v=r?.v||{},budget=v.budget?fmt(c,+v.budget):'—',raw=!r?'':r.off?'Paused':pid==='meta'?'Active':pid==='google'?'Eligible':pid==='amazon'?'Delivering':'Live',status=!r?'':`<span class="st ${r.off?'off':'on'}">${raw}</span>`;
+  return {
+  meta:[['Delivery',status],['Bid strategy',v.bid||''],['Budget',budget],['Attribution setting',r?'7-day click, 1-day view':''],['Results',t.conv],['Reach',Math.round(t.impr/1.6)],['Impressions',t.impr],['Cost per result',cpa],['Amount spent',m(t.spend)],['CTR',ctr],['CPM',cpm],['ROAS',roas]],
+  google:[['Budget',budget],['Status',status],['Campaign type',v.type||''],['Impr.',t.impr],['Clicks',t.clicks],['CTR',ctr],['Avg. CPC',cpc],['Cost',m(t.spend)],['Conversions',t.conv],['Cost / conv.',cpa],['Conv. value / cost',roas],['Bid strategy type',v.bid||'']],
+  amazon:[['Status',status],['Type',v.type||''],['Start date',v.start||''],['End date',v.end||''],['Budget',budget],['Impressions',t.impr],['Clicks',t.clicks],['CTR',ctr],['Spend',m(t.spend)],['CPC',cpc],['Orders',t.conv],['Sales',m(t.rev)],['ACOS',t.rev?(100*t.spend/t.rev).toFixed(1)+'%':'—'],['ROAS',roas]],
+  flipkart:[['Status',status],['Type',(v.type||'').split(' ')[0]],['Budget',budget],['Views',t.impr],['Clicks',t.clicks],['CTR',ctr],['CPC',cpc],['Ad spend',m(t.spend)],['Units sold',t.conv],['Revenue',m(t.rev)],['ROI',roas+'x']],
+  dv360:[['Status',status],['Type',v.iotype||''],['Budget',budget],['Pacing',v.pacing||''],['Goal',v.kpi||''],['Impressions',t.impr],['Revenue',m(t.spend)],['CPM',cpm],['Clicks',t.clicks],['CTR',ctr],['Total conversions',t.conv],['CPA',cpa]],
+  ttd:[['% budget spent',v.budget?Math.min(100,100*t.spend/v.budget).toFixed(0)+'%':'—'],['Budget',budget],['Spend',m(t.spend)],['CPM',cpm],['CTR',ctr],['CPC',cpc],['CPA',cpa],['Start date',v.start||''],['End date',v.end||''],['Status',status]]
+  }[pid];
+}
+function table(p,s,lv){
+  const list=rowsOf(s),label={meta:['Campaign','Ad set','Ad'],google:['Campaign','Ad group','Ad'],amazon:['Campaign','Ad group','Targeting'],flipkart:['Campaign','Ad group','Placement'],dv360:['Campaign','Insertion order','Line item'],ttd:['Campaign name','Ad group name','Creative']}[pid][lv];
+  const name=r=>{const v=r.v||{};return (lv===0?r.name:pid==='dv360'?(lv===1?v.io:v.gname||v.type):lv===1?v.gname:v.creative||v.headline||(v.placements||[])[0]||v.targetingType)||r.name};
+  const slim=x=>colsel?x.filter(m=>colsel.has(m[0])):x;
+  const cell=v=>typeof v==='string'&&v.startsWith('<span class="st ')?v:esc(v);
+  const head=slim(metrics(p,null,sum([]))).map(m=>`<th>${m[0]}</th>`).join('');
+  const body=list.map(({r,i,days})=>`<tr class="${sel.has(i)?'picked':''}${r.off?' isoff':''}"><td><input type="checkbox" data-sel="${i}" aria-label="Select" ${sel.has(i)?'checked':''}></td><td><input type="checkbox" class="sw" data-on="${i}" aria-label="On or off" ${r.off?'':'checked'}></td><td><button class="link" data-open="${i}">${esc(name(r))}</button></td>${slim(metrics(p,r,sum(days))).map(m=>`<td>${cell(m[1])}</td>`).join('')}</tr>`+
+    (BRK[brk]?BRK[brk].map(([n,f])=>`<tr class="day"><td></td><td></td><td>${n}</td>${slim(metrics(p,r,sum(days.map(d=>part(d,f))))).map(m=>`<td>${cell(m[1])}</td>`).join('')}</tr>`).join(''):'')+(byDay?days.map(d=>`<tr class="day"><td></td><td></td><td>Day ${d.d}</td>${slim(metrics(p,r,sum([d]))).map(m=>`<td>${cell(m[1])}</td>`).join('')}</tr>`).join(''):'')).join('');
+  const all=list.flatMap(x=>x.days);
+  return `<div class="panel scroll"><table class="grid-t"><tr><th></th><th>${pid==='amazon'?'Active':'Off / On'}</th><th>${label}</th>${head}</tr>${body||`<tr><td colspan="20"><div class="empty"><b>This practice account has no campaigns yet</b><span>Create one from a client brief, or load a sample account and walk the table the way you would in an interview.</span></div></td></tr>`}
+  ${body?`<tr class="tot"><td></td><td></td><td>Total: ${list.length}</td>${slim(metrics(p,null,sum(all))).map(m=>`<td>${['Status','Delivery','Type','Campaign type','Budget','Bid strategy','Bid strategy type','Attribution setting','Pacing','Goal','Start date','End date','% budget spent'].includes(m[0])?'':m[1]}</td>`).join('')}</tr>`:''}</table></div>`;
+}
+function cards(p,list){
+  const days=Array.from({length:range},(_,d)=>sum(list.flatMap(x=>x.days[d]?[x.days[d]]:[]))),t=sum(list.flatMap(x=>x.days)),c=p.cur,m=n=>fmt(c,Math.round(n*100)/100);
+  const k=(l,v,key)=>`<div class="kpi"><span>${l}</span><b>${v}</b>${chartOn?spark(days.map(d=>d[key])):''}</div>`;
+  const set={google:[['Clicks',t.clicks,'clicks'],['Impressions',t.impr,'impr'],['Avg. CPC',m(div(t.spend,t.clicks)),'clicks'],['Cost',m(t.spend),'spend']],
+  amazon:[['Spend',m(t.spend),'spend'],['Sales',m(t.rev),'rev'],['ACOS',t.rev?(100*t.spend/t.rev).toFixed(1)+'%':'—','spend'],['Impressions',t.impr,'impr']],
+  flipkart:[['Views',t.impr,'impr'],['Clicks',t.clicks,'clicks'],['Ad spend',m(t.spend),'spend'],['Revenue',m(t.rev),'rev']],
+  dv360:[['Total cost',m(t.spend),'spend'],['Average CPM',m(1000*div(t.spend,t.impr)),'spend'],['Impressions',t.impr,'impr'],['Total conversions',t.conv,'conv']],
+  ttd:[['Spend',m(t.spend),'spend'],['Win Rate',t.impr?'18%':'0%','impr'],['CTR',(100*div(t.clicks,t.impr)).toFixed(3)+'%','clicks'],['CPA',t.conv?m(t.spend/t.conv):'—','conv'],['Viewability',t.impr?'68%':'0%','impr']]}[pid];
+  return set?`<div class="kpis">${set.map(x=>k(...x)).join('')}</div>`:chartOn&&list.length?`<div class="kpis">${k('Amount spent',m(t.spend),'spend')}${k('Results',t.conv,'conv')}</div>`:'';
+}
+function manager(p,s){
+  const lv=step>2?0:step,k=SKIN[pid];
+  const levels={meta:['Campaigns','Ad sets','Ads'],google:['Campaigns','Ad groups','Ads'],amazon:['Campaigns','Ad groups','Targeting'],flipkart:['Campaigns','Ad groups','Placements'],dv360:['CAMPAIGNS','INSERTION ORDERS','LINE ITEMS'],ttd:['CAMPAIGNS','AD GROUPS','CREATIVES']}[pid];
+  const tabs=`<div class="ltabs">${levels.map((n,i)=>`<button data-step="${i}" aria-pressed="${i===lv}">${n}</button>`).join('')}</div>`;
+  const date=`<select id="range" class="mini" aria-label="Date range">${[[7,'Last 7 days'],[3,'Last 3 days'],[1,'Yesterday']].map(x=>`<option value="${x[0]}" ${range===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`;
+  const search=`<input id="q" class="mini" placeholder="Search by name" value="${esc(q)}">`;
+  const create=`<button class="pri" data-act="create">${{meta:'+ Create',google:'+ New campaign',amazon:'Create campaign',flipkart:'+ Create campaign',dv360:'+ New',ttd:'+ Campaign'}[pid]}</button>${s.runs.length?'':U('seed','Load sample account')}`;
+  const tools=`<div class="tools">${create}${U('dup','Duplicate')}${F('editb','Edit budget')}${pid==='meta'?hint('A/B test','Compares two versions on split audiences to find a winner.'):''}${F('cols',pid==='meta'?'Columns: Performance':'Columns')}${F('brk',(pid==='dv360'?'Segment by':'Breakdown')+(brk?': '+brk:''))}${U('chart','Charts')}${F('export',pid==='dv360'?'Download':'Export')}${date}${search}</div>`;
+  const sum7=sum(rowsOf(s).flatMap(x=>x.days));
+  let pre='';
+  if(pid==='meta')pre=`<div class="tools meta-tools"><span class="pill">Practice account</span>${hint('Opportunity score 100','A 0-100 score of how well the setup follows recommendations. It is not a performance score.')}${hint('Discard drafts','Deletes unpublished drafts.')}${hint('Review and publish','Shows unpublished changes before they go live in a real account. Here, nothing is sent.')}</div><div class="tools">${['All','Active','Paused'].map(f=>U('f:'+f,f==='All'?'All ads':f+' ads',filt===f?'on':'')).join('')}${hint('Create a view','Saves filters and columns as a tab.')}</div>`;
+  if(pid==='ttd')pre=`<div class="totals">${[['Total spend',fmt('$',Math.round(sum7.spend))],['Total wins',sum7.impr],['CPM',fmt('$',+(1000*div(sum7.spend,sum7.impr)).toFixed(2))],['CPC',fmt('$',+div(sum7.spend,sum7.clicks).toFixed(2))],['CTR',(100*div(sum7.clicks,sum7.impr)).toFixed(3)+'%']].map(x=>`<span>${x[0]}<b>${x[1]}</b></span>`).join('')}</div>
+    <div class="tools">${['ALL','DISPLAY','VIDEO','AUDIO','MOBILE','NATIVE','CONNECTED TV'].map((n,i)=>U('ch:'+n,n,chan===n?'on':'')).join('')}</div><div class="tools">Filters: ${['All','Active','Paused'].map(f=>U('f:'+f,f==='Active'?'Live':f==='Paused'?'Off':f,filt===f?'on':'')).join('')}</div>`;
+  if(pid==='dv360'||pid==='ttd')pre=tabs+pre;else if(pid==='meta')pre=pre+tabs;
+  const after=pid==='dv360'||pid==='ttd'||pid==='meta'?'':tabs;
+  let detail='';const r=s.runs[open];
+  if(r){const t=sum(r.days);detail=`<div class="panel"><h2>${esc(r.name)}</h2><div class="mut">Brief: ${esc(r.task)} · setup score ${r.pct}%</div>${spark(r.days.map(d=>d.conv))}<p class="mut">Conversions by day. Total ${t.conv}, spend ${fmt(p.cur,Math.round(t.spend))}.</p>${Object.entries(r.v||{}).map(([key,val])=>{const f=fields(p).find(f=>f.k===key);return f&&shown(f,r.v)&&!empty(val)?`<div><b>${esc(f.l)}:</b> ${esc([].concat(val).join(', '))}</div>`:''}).join('')}</div>`}
+  return `<div class="pagehead"><h2>${{meta:'Campaigns',google:'Campaigns',amazon:'Campaign manager',flipkart:'Campaigns',dv360:'Campaigns',ttd:'Campaigns'}[pid]}</h2><p class="mut">${esc(p.sub)} · simulated delivery</p></div>${pre}${cards(p,rowsOf(s))}${after}${tools}${table(p,s,lv)}${detail}`;
+}
+
+/* ================= Analytics (GA4 style) ================= */
+const GNAV=[['',['Home','Reports','Explore','Advertising','Admin']]];
+const CH=[['Paid Search',4200,5100,.64,205,369000],['Paid Social',6100,6900,.48,138,193000],['Organic Search',5200,6400,.67,192,326000],['Direct',3100,3900,.55,98,171000],['Email',900,1300,.72,78,140000],['Display',2400,2600,.22,13,19000],['Referral',700,850,.61,21,34000]];
+const GH=['Session default channel group','Users','Sessions','Engagement rate','Key events','Session key event rate','Total revenue'];
+const gtable=rows=>`<div class="panel scroll"><table class="grid-t"><tr>${GH.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${(100*r[3]).toFixed(0)}%</td><td>${r[4]}</td><td>${(100*div(r[4],r[2])).toFixed(2)}%</td><td>₹${r[5].toLocaleString('en-IN')}</td></tr>`).join('')}</table></div>`;
+const GQ=[['Which channel has the highest session key event rate?',['Paid Search','Email','Organic Search'],1,'Email converts 78 of 1,300 sessions, or 6%.','Reports > Acquisition > Traffic acquisition'],
+['Which channel has the weakest engagement rate and needs a placement and landing page check?',['Display','Paid Social','Direct'],0,'Display is at 22%.','Reports > Acquisition > Traffic acquisition'],
+['In the funnel, which step loses the largest share of users?',['View item to Add to cart','Add to cart to Begin checkout','Begin checkout to Purchase'],0,'Only 30% move from view item to add to cart, so 70% drop.','Explore > Funnel exploration']];
+const GLEV=[['Remove UTM tags from Paid Social links',r=>{const a=r.map(x=>[...x]);for(const k of [1,2,4,5]){const move=Math.round(a[1][k]*.7);a[1][k]-=move;a[3][k]+=move}return a},'Untagged visits can lose their source and show as Direct. Paid Social looks weaker although nothing changed in the ads.'],
+['Forget to mark purchase as a key event',r=>r.map(x=>[x[0],x[1],x[2],x[3],0,x[5]]),'Traffic and revenue still record, but key event counts and rates show zero, and ad platforms importing them get nothing to optimise on.'],
+['Switch from last click to data-driven attribution',r=>r.map(x=>{const f={'Paid Social':1.2,'Display':1.5,'Direct':.85,'Paid Search':.94}[x[0]]||1;return [x[0],x[1],x[2],x[3],Math.round(x[4]*f),Math.round(x[5]*f)]}),'Credit moves toward channels that assist earlier in the journey. Total business sales do not change, only who gets credit.'],
+['Break cross-domain tracking at payment',r=>{const a=r.map(x=>[...x]);for(const k of [4,5]){let moved=0;for(let i=0;i<6;i++){const m=Math.round(a[i][k]*.4);a[i][k]-=m;moved+=m}a[6][k]+=moved}return a},'Buyers returning from the payment domain look like new referral visits, so Referral takes credit from the real sources.']];
+const GCURVE=[C('Paid Social shows 6,900 clicks in Ads Manager but only 3,000 sessions in Analytics.',['Check UTMs, landing page load speed and redirects','Raise the social budget','Delete the Analytics property'],0,'Clicks and sessions are counted differently, but a gap this large points to tracking or page problems.'),
+C('Revenue in Analytics suddenly doubled while bank sales did not.',['Celebrate and scale','Check for duplicate purchase events and transaction IDs','Change the date range'],1,'A purchase tag firing twice inflates revenue.')];
+let gpage='Home',gsub='Traffic acquisition',gl=-1;
+function gaPage(s){
+  const t=CH.reduce((a,r)=>[a[0]+r[1],a[1]+r[4],a[2]+r[5]],[0,0,0]);
+  const cur=[3800,3000,2650,1800,2100,4450,5000],prev=[2850,2800,2700,1950,2050,3000,3400];
+  if(page==='Lab')return `<h2>What changes if...</h2><div class="panel"><label class="f" for="glab">One tracking change</label><select id="glab"><option value="-1">Select…</option>${GLEV.map((l,i)=>`<option value="${i}" ${gl===i?'selected':''}>${l[0]}</option>`).join('')}</select></div>${gl<0?'':`<h3>Before</h3>${gtable(CH)}<h3>After</h3>${gtable(GLEV[gl][1](CH))}<div class="panel"><b>Why:</b> ${GLEV[gl][2]}<p>${U('glesson','Save lesson to notes')}</p></div>`}`;
+  if(page==='Tasks')return `<h2>Practice tasks</h2><p class="mut">Find each answer in the reports, then come back.</p>${GQ.map((g,i)=>{const got=(s.gq||{})[i];return `<div class="panel"><b>${g[0]}</b><div class="choices">${g[1].map((o,j)=>U(`gq:${i}:${j}`,(got===j?(j===g[2]?'Correct · ':'Not this · '):'')+o,got===j?(j===g[2]?'okbtn':'badbtn'):'')).join(' ')}</div>${got===undefined?'':`<p class="${got===g[2]?'ok':'bad'}">${got===g[2]?g[3]:'Not yet. Look in '+g[4]+'.'}</p>`}</div>`}).join('')}`;
+  if(page==='Curveballs')return `<h2>Curveballs</h2>`+curve(null,s);
+  if(page==='Notes')return notes({name:'Analytics',notes:[['Where to find things',['Home: headline trends','Reports: ready-made acquisition, engagement, monetization and retention reports','Explore: funnels, paths and free-form analysis','Advertising: attribution across channels','Admin: data streams, events, key events and product links']],['Terms',['Key event: an action you mark as important (formerly called conversion)','Engaged session: over 10 seconds, or a key event, or 2+ page views','User acquisition: first source of new users. Traffic acquisition: source of each session']],['Tagging',['Use utm_source, utm_medium and utm_campaign on non-Google ads','Keep names lowercase and consistent','Link Google Ads and keep auto-tagging on']]]},s);
+  if(gpage==='Home')return `<h2>Home</h2><div class="panel"><div class="kpis"><div class="kpi"><span>Users</span><b>21K</b><i class="up">24.4%</i></div><div class="kpi"><span>New users</span><b>18K</b><i class="up">28.1%</i></div><div class="kpi"><span>Average engagement time</span><b>0m 41s</b><i class="down">19.5%</i></div><div class="kpi"><span>Total revenue</span><b>₹12.5L</b><i class="up">117.6%</i></div></div>${spark(cur,prev)}<div class="mut">Solid: last 7 days · Dashed: preceding period</div></div><div class="panel"><span class="mut">USERS IN LAST 30 MINUTES</span><h2>175</h2><div class="bars">${[20,24,18,26,22,30,25,21,27,23,19,28,24,29,17].map(h=>`<i style="height:${h}px"></i>`).join('')}</div><table><tr><th>Top countries</th><th>Users</th></tr><tr><td>India</td><td>131</td></tr><tr><td>United States</td><td>24</td></tr><tr><td>United Arab Emirates</td><td>11</td></tr></table></div>`;
+  if(gpage==='Reports'){const subs=[['Reports',['Reports snapshot','Realtime overview']],['Acquisition',['User acquisition','Traffic acquisition']],['Engagement',['Events','Pages and screens']],['Monetization',['Ecommerce purchases']],['Retention',['Retention overview']],['User',['Demographic details','Tech details']]];
+    const simple={'Reports snapshot':[['Users',t[0]],['Key events',t[1]],['Revenue','₹'+t[2].toLocaleString('en-IN')]],'Realtime overview':[['Users now',175],['Views per minute',42]],'Events':[['page_view',61200],['view_item',18400],['add_to_cart',5520],['begin_checkout',3090],['purchase',745]],'Pages and screens':[['/ (home)',21400],['/collections/sale',15300],['/product/bottle',9800],['/checkout',3090]],'Ecommerce purchases':[['Steel bottle',320],['Lunch box',260],['Tumbler',165]],'Retention overview':[['Day 1','9%'],['Day 7','4%'],['Day 30','1.5%']],'Demographic details':[['18-24','31%'],['25-34','42%'],['35+','27%']],'Tech details':[['Mobile','78%'],['Desktop','20%'],['Tablet','2%']]};
+    return `<div class="subnav">${subs.map(([h,l])=>`<span class="mut">${h}</span>${l.map(n=>U('gs:'+n,n,gsub===n?'on':'')).join('')}`).join('')}</div><h2>${gsub}</h2>${gsub.includes('acquisition')?gtable(CH):`<div class="panel"><table>${simple[gsub].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>`}`}
+  if(gpage==='Explore')return `<h2>Funnel exploration</h2><div class="panel">${[['view_item',18400],['add_to_cart',5520],['begin_checkout',3090],['purchase',745]].map((x,i,a)=>`<div>${x[0]}: ${x[1]} ${i?`(${(100*x[1]/a[i-1][1]).toFixed(0)}% of previous step)`:''}<div class="fun" style="width:${100*x[1]/a[0][1]}%"></div></div>`).join('')}</div>`;
+  if(gpage==='Advertising')return `<h2>Attribution: model comparison</h2><p class="mut">Key events by channel under two models.</p><div class="panel scroll"><table><tr><th>Channel</th><th>Last click</th><th>Data-driven</th></tr>${GLEV[2][1](CH).map((r,i)=>`<tr><td>${r[0]}</td><td>${CH[i][4]}</td><td>${r[4]}</td></tr>`).join('')}</table></div>`;
+  return `<h2>Admin</h2>${[['Data streams','Web and app sources, with the measurement ID and enhanced measurement.'],['Events','Every event received. Create or modify events here.'],['Key events','Switch on the events that count as success, such as purchase and generate_lead.'],['Product links','Link Google Ads, DV360 and Search Console.'],['Data retention','How long user-level data is kept for explorations.']].map(x=>`<div class="panel"><b>${x[0]}</b><div class="mut">${x[1]}</div></div>`).join('')}`;
+}
+
+/* ================= shell ================= */
+const ACCT={
+meta:['Practice Ad Account','act_1849203315548 · INR'],
+google:['Harbor Retail','493-228-1104 · INR'],
+amazon:['Practice Seller — IN','Advertising · INR'],
+flipkart:['Practice Seller','Ads · INR'],
+dv360:['Practice Advertiser','Partner Northwind · INR'],
+ttd:['Practice Advertiser','Seat · USD'],
+ga:['Practice property','G-PRAC7LAB · INR']};
+const NI=inner=>`<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+function iconFor(n){
+  const s=n.toLowerCase();
+  if(/home|overview|dashboard|account overview/.test(s))return NI('<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/>');
+  if(/report|insight|explore|measurement|advertising|history/.test(s))return NI('<path d="M4 19V5M4 19h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/>');
+  if(/audience|admin|preference|user/.test(s))return NI('<path d="M16 19v-1a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v1"/><circle cx="10" cy="8" r="3"/>');
+  if(/bill|pay/.test(s))return NI('<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/>');
+  if(/event|conver|goal/.test(s))return NI('<path d="m5 12 4 4L19 6"/>');
+  if(/keyword|asset|creative|brand|librar|resource|inventory|tool|bulk|data|setting|help|learn|lift|draft|content|campaign|ad group|ads|line|insertion|rtb/.test(s))return NI('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>');
+  return NI('<circle cx="12" cy="12" r="7"/>');
+}
+function mark(id){
+  if(id==='google')return '<span class="gmark" aria-hidden="true"></span>';
+  if(id==='ga')return '<span class="gaico" aria-hidden="true"><i></i><i></i><i></i></span>';
+  if(id==='dv360')return '<span class="gmp" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  if(id==='meta')return '<span class="mmeta" aria-hidden="true"></span>';
+  if(id==='amazon')return '<span class="amz" aria-hidden="true">a</span>';
+  if(id==='flipkart')return '<span class="fk" aria-hidden="true">f</span>';
+  if(id==='ttd')return '<span class="ttdm" aria-hidden="true"></span>';
+  return '';
+}
+function brandLock(){
+  const pair={meta:['Ads Manager','Meta'],google:['Ads','Google'],amazon:['amazon','advertising'],flipkart:['Flipkart','Ads'],dv360:['Display & Video 360','Campaigns'],ttd:['theTradeDesk','Kokai'],ga:['Analytics','GA4']}[pid];
+  return `<div class="brandlock">${mark(pid)}<div><b>${pair[0]}</b><small>${pair[1]}</small></div></div>`;
+}
+function loadSample(s){
+  const pack={
+    meta:[
+      {name:'Diwali — Prospecting',pct:92,v:{cname:'Diwali — Prospecting',objective:'Sales',budgetType:'Advantage+ campaign budget',budget:3000,bid:'Highest volume',gname:'Broad India',location:'Website',goal:'Maximise number of conversions',pixelEvent:'Purchase',geo:['India'],age:'18-65+',audience:['Advantage+ audience'],placements:'Advantage+ placements',format:'Single image or video',text:'Festive edit. Free shipping this week.',headline:'Diwali styles',cta:'Shop now',url:'https://example.com/diwali'}},
+      {name:'Retarget — Cart 14 days',pct:88,v:{cname:'Retarget — Cart 14 days',objective:'Sales',budget:800,bid:'Cost per result goal',gname:'Site visitors',goal:'Maximise value of conversions',pixelEvent:'Add to cart',geo:['India'],audience:['Website visitors (custom)'],placements:'Advantage+ placements',cta:'Shop now',url:'https://example.com',headline:'Still in your bag',text:'Complete the order.'}},
+      {name:'Cafe launch — Reach',pct:76,off:true,v:{cname:'Cafe launch — Reach',objective:'Awareness',budget:500,bid:'Highest volume',gname:'Metro 18-44',goal:'Maximise reach',geo:['Metro cities'],age:'18-24',placements:'Advantage+ placements',cta:'Learn more',url:'https://example.com/cafe',headline:'Now open',text:'First week, first coffee on us.'}}
+    ],
+    google:[
+      {name:'Search | Brand',pct:90,v:{cname:'Search | Brand',objective:'Sales',type:'Search',bid:'Maximize conversions',budget:1500,geo:['India'],networks:['Google Search'],lang:'English',gname:'Brand terms',keywords:'[harbor shoes]\n"harbor shoes"',headlines:'Harbor shoes\nOfficial store\nFree delivery',descs:'Shop the new season.\nIn stock and ready to ship.',url:'https://example.com',assets:['Sitelinks']}},
+      {name:'Search | Plumbing leads',pct:84,v:{cname:'Search | Plumbing leads',objective:'Leads',type:'Search',bid:'Maximize conversions',budget:800,geo:['Metro cities'],networks:['Google Search'],lang:'English',gname:'Emergency jobs',keywords:'"emergency plumber"\n[pipe leak repair]',negatives:'job\nsalary\ncourse',headlines:'Emergency plumber\nSame-day visit\nCall now',descs:'Licensed plumbers in your city.\nBook a visit today.',url:'https://example.com/plumbing',assets:['Call']}},
+      {name:'PMax | Shoes',pct:80,v:{cname:'PMax | Shoes',objective:'Sales',type:'Performance Max',bid:'Target ROAS',target:400,budget:5000,geo:['India'],gname:'All inventory',headlines:'New season shoes\nShop Harbor\nMembers save more',descs:'Performance Max practice campaign.\nValues tracked on purchase.',url:'https://example.com',assets:['Images']}}
+    ],
+    amazon:[
+      {name:'SP | Bottle | Auto',pct:86,v:{cname:'SP | Bottle | Auto',type:'Sponsored Products',budget:500,targetingType:'Automatic',bid:'Dynamic bids - down only',gname:'Harvest',products:'B0BOTTLE1',cpc:6,keywords:'',match:[]}},
+      {name:'SP | Bottle | Exact',pct:91,v:{cname:'SP | Bottle | Exact',type:'Sponsored Products',budget:1500,targetingType:'Manual keyword',bid:'Dynamic bids - up and down',tos:40,gname:'Winners',products:'B0BOTTLE1',cpc:11,keywords:'insulated water bottle\nsteel bottle 1 litre',match:['Exact']}},
+      {name:'SD | Views remarketing',pct:78,off:true,v:{cname:'SD | Views remarketing',type:'Display ads',budget:700,targetingType:'Audience',bid:'Fixed bids',gname:'Viewed not bought',products:'B0BOTTLE1',cpc:4,audience:['Views remarketing']}}
+    ],
+    flipkart:[
+      {name:'PLA | Earphones | Smart ROI',pct:88,v:{cname:'PLA | Earphones | Smart ROI',type:'PLA (Product Listing Ads)',model:'Smart ROI',roi:5,budgetType:'Total budget',budget:20000,pacing:'Even',gname:'Bestsellers',products:'FSNEAR01\nFSNEAR02',placements:['Top of search','Rest of search','Product page']}},
+      {name:'PLA | Kurti | Top of search',pct:74,v:{cname:'PLA | Kurti | Top of search',type:'PLA (Product Listing Ads)',model:'CPC',budgetType:'Total budget',budget:5000,pacing:'Even',cpc:4,gname:'New listing',products:'FSNKURTI1',placements:['Top of search'],keywords:'cotton kurti'}},
+      {name:'PCA | Home brand',pct:81,v:{cname:'PCA | Home brand',type:'PCA (Product Contextual Ads)',model:'CPC',budgetType:'Daily budget',budget:1000,pacing:'Even',cpc:3,gname:'Collection',products:'FSNHOME1\nFSNHOME2\nFSNHOME3',placements:['Product page'],creative:'The home edit'}}
+    ],
+    dv360:[
+      {name:'Auto | Viewable reach',pct:85,v:{cname:'Auto | Viewable reach',objective:'Brand awareness',kpi:'Viewability %',io:'IO | Awareness Q4',iotype:'Standard',budget:500000,pacing:'Even',freq:3,gname:'Display open auction',type:'Display',bid:'Maximize viewable impressions',cpm:90,inventory:['Open exchange'],geo:['India'],audience:['Google audiences'],safety:['Digital content labels'],devices:['Desktop','Mobile'],creative:'Banner set',size:'300x250',url:'https://example.com'}},
+      {name:'Auto | Guaranteed video',pct:90,v:{cname:'Auto | Guaranteed video',objective:'Brand awareness',kpi:'CPCV',io:'IO | Premium video',iotype:'Standard',budget:1000000,pacing:'Even',freq:2,gname:'PG video',type:'Video',bid:'Fixed bid',cpm:220,inventory:['Programmatic guaranteed'],geo:['India'],devices:['Connected TV','Desktop'],creative:'15s film',size:'16:9 video',url:'https://example.com'}},
+      {name:'Auto | Site remarketing',pct:83,off:true,v:{cname:'Auto | Site remarketing',objective:'Online action',kpi:'CPA',io:'IO | Conversions',iotype:'Standard',budget:100000,pacing:'Even',freq:5,gname:'Floodlight buyers',type:'Display',bid:'Target CPA',cpm:60,inventory:['Open exchange'],geo:['India'],audience:['First-party'],safety:['Verification vendor'],devices:['Mobile','Desktop'],creative:'Offer banner',size:'320x50',url:'https://example.com/offer'}}
+    ],
+    ttd:[
+      {name:'Display | CRM seed',pct:87,v:{cname:'Display | CRM seed',channel:'Display',kpi:'CPA',seed:'CRM first-party data',budget:10000,cap:500,gname:'Seed expansion',base:3,maxbid:12,freq:3,audience:['Seed-based expansion'],supply:['Open market'],devices:['PC','Mobile'],geo:['United States'],creative:'Prospecting 300x250',size:'300x250',url:'https://example.com'}},
+      {name:'CTV | Household reach',pct:92,v:{cname:'CTV | Household reach',channel:'Connected TV',kpi:'Reach',seed:'None',budget:50000,cap:2500,gname:'PMP streaming',base:18,maxbid:32,freq:2,audience:['Contextual'],supply:['Private marketplace'],devices:['TV'],geo:['United States'],creative:'15s CTV',size:'16:9 video',url:'https://example.com'}},
+      {name:'Display | Retarget ROAS',pct:80,off:true,v:{cname:'Display | Retarget ROAS',channel:'Display',kpi:'ROAS',seed:'Pixel converters',budget:3000,cap:200,gname:'Site retarget',base:4,maxbid:14,freq:4,audience:['Retargeting'],supply:['Open market'],devices:['PC','Mobile','Tablet'],geo:['United States'],creative:'Offer unit',size:'300x250',url:'https://example.com/offer'}}
+    ]
+  }[pid]||[];
+  for(const sm of pack){
+    const v={...sm.v};
+    s.runs.push({name:sm.name,task:'Sample account',pct:sm.pct,off:!!sm.off,v,days:deliver(P[pid],v,sm.pct)});
+  }
+}
+function home(){
+  const cards=[...Object.keys(P),'ga'].map(id=>{
+    const s=st(id),k=SKIN[id],name=id==='ga'?'Google Analytics':P[id].name;
+    const sub=id==='ga'?'Home, reports, explorations, attribution':P[id].sub;
+    const briefs=id==='ga'?0:P[id].briefs.length;
+    const done=Object.keys(s.best||{}).length;
+    const vals=Object.values(s.best||{});
+    const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+    return `<button class="pcard tone-${id}" data-go="${id}">
+      <span class="tonebar" style="background:${k[0]}"></span>
+      <span class="pcard-mark">${mark(id)}</span>
+      <span class="pcard-name">${esc(name)}</span>
+      <span class="pcard-sub">${esc(sub)}</span>
+      <span class="pcard-meta">${id==='ga'?'Read the reports, then answer the tasks':done+'/'+briefs+' briefs'+(avg?' · best '+avg+'%':'')}${s.missed.length?' · '+s.missed.length+' to revise':''}</span>
+      <span class="pcard-go">Open console</span>
+    </button>`;
+  }).join('');
+  return `<div class="lobby">
+    <header class="lobby-hero">
+      <p class="eyebrow">Practice desk · unofficial</p>
+      <h1>AdOps consoles</h1>
+      <p>Seven look-alike workspaces for interview practice. Campaigns stay in this browser. No ads go live and no money moves.</p>
+    </header>
+    <div class="lobby-grid">${cards}</div>
+    <section class="lobby-backup">
+      <div><h2>Progress on this browser</h2><p>Scores, notes and sample campaigns are saved locally. Take a backup before you switch machines.</p></div>
+      <div class="row"><button class="pri" data-act="export">Download backup</button><label class="filebtn">Restore backup <input type="file" id="imp" accept=".json"></label></div>
+    </section>
+  </div>`;
+}
+function render(){
+  skinEl().classList.remove('plat','p-meta','p-google','p-amazon','p-flipkart','p-dv360','p-ttd','p-ga');
+  if(!pid){app.innerHTML=home();return}
+  skinEl().classList.add('plat','p-'+pid);
+  const ga=pid==='ga',s=st(pid),k=SKIN[pid],p=ga?null:P[pid];
+  app.style.setProperty('--brand',k[0]);app.style.setProperty('--brand2',k[1]);
+  const here=ga?(page?null:gpage):tab==='manage'||tab==='build'?page:null;
+  const nav=(ga?GNAV:NAV[pid]).map(([h,items])=>`${h?`<span class="grp">${h}</span>`:''}${items.map(i=>{const main=i[0]==='*',n=main?i.slice(1):i,
+    active=ga?here===n:(tab==='manage'||tab==='build')&&(page?page===n:main&&(pid!=='google'||n===['Campaigns','Ad groups','Ads'][step>2||tab==='build'?0:step]));
+    return `<button data-nav="${n}" data-main="${main?1:''}" class="navitem ${active?'on':''}">${iconFor(n)}<span>${n}</span></button>`}).join('')}`).join('');
+  const prac=(ga?[['Tasks','Practice tasks'],['Lab','What changes if'],['Curveballs','Curveballs'],['Notes','Notes']]:[['impact','Impact lab'],['curve','Curveballs'],['notes','Notes']]).map(([key,l])=>`<button data-prac="${key}" class="navitem ${(ga?page===key:tab===key)?'on':''}">${iconFor(l)}<span>${l}${/notes/i.test(key)&&s.missed.length?` (${s.missed.length})`:''}</span></button>`).join('');
+  const acct=ACCT[pid];
+  const body=ga?gaPage(s):page&&(tab==='manage')?`<div class="pagehead"><h2>${esc(page)}</h2><p class="mut">${INFO[page]||''}</p></div><div class="panel orient"><b>Same job in the live product</b><p>${INFO[page]||''}</p><p class="mut">Use the actions on this page. They behave like the product and stay inside the practice account.</p></div>`:({build:()=>`<div class="pagehead"><h2>Create</h2><p class="mut">${p.levels.map(l=>l[0]).join('  /  ')}</p></div><div class="wizardwrap">${U('back','Back to campaigns')}${build(p,s)}</div>`,manage:()=>manager(p,s),impact:()=>impact(p),curve:()=>`<div class="pagehead"><h2>Curveballs</h2><p class="mut">Read the symptom, then choose the move you would make in the account.</p></div>`+curve(p,s),notes:()=>notes(p,s)})[tab]();
+  app.innerHTML=`<div class="prac">Practice console · unofficial look-alike · no media is bought</div>
+  <header class="top">
+    <button class="iconbtn" data-x="menu" aria-label="Menu">${NI('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>
+    ${brandLock()}
+    <span class="srch">Search pages and tools</span>
+    <div class="acct"><span class="av">PS</span><span><b>${esc(acct[0])}</b><small>${esc(acct[1])}</small></span></div>
+    <button class="ghost" data-x="wide">${wide?'Phone layout':'Desktop layout'}</button>
+    <button class="ghost exit" data-go="">Exit</button>
+  </header>
+  <div class="shell ${menu?'open':''}"><aside>${nav}<span class="grp">Practice</span>${prac}</aside><main>${msg?`<div class="coach">${esc(msg)} ${U('ok','Dismiss')}</div>`:''}${body}</main></div>`;
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('go' in d){page=null;sel.clear();q='';filt='All';byDay=false;menu=false;msg='';gpage='Home';gl=-1;range=7;render();return}
+  if(d.act==='create'){page=null;render();return}
+  const s=pid&&st(pid);
+  if(d.nav){menu=false;msg='';if(pid==='ga'){gpage=d.nav;page=null}else{tab='manage';page=d.main?null:d.nav;step=Math.max(0,['Campaigns','Ad groups','Ads'].indexOf(d.nav))}}
+  else if(d.prac){menu=false;msg='';if(pid==='ga')page=d.prac;else{tab=d.prac;page=null}}
+  else if(d.hint){msg=d.hint}
+  else if(d.x){const [x,a,c]=d.x.split(':');
+    if(x==='menu')menu=!menu;else if(x==='ok')msg='';else if(x==='back'){tab='manage';step=0}
+    else if(x==='wide'){wide=!wide;skinEl().classList.toggle('desk',wide);}
+    else if(x==='seed'){if(s.runs.length)msg='Load sample only works on an empty account.';else{loadSample(s);msg='Sample account loaded. Figures are simulated for practice.';save()}}
+    else if(x==='cols')cols^=1;else if(x==='day')byDay=!byDay;else if(x==='chart')chartOn=!chartOn;else if(x==='f')filt=a;else if(x==='ch')chan=a;
+    else if(x==='dup'){if(!sel.size)msg='Tick a campaign first.';else{for(const i of sel){const r=s.runs[i];if(r)s.runs.push({...structuredClone(r),name:r.name+' - Copy',off:true})}sel.clear();open=null;save()}}
+    else if(x==='edit'){const r=sel.size===1&&s.runs[[...sel][0]];if(!r||!r.v)msg='Tick exactly one campaign first.';else{const key=pid==='ttd'?'cap':'budget',n=+prompt(pid==='ttd'?'New daily spend cap':'New budget',r.v[key]);
+      if(n>0){r.v[key]=n;r.days=deliver(P[pid],r.v,r.pct);msg='Budget changed. In a live account, large budget jumps can unsettle delivery, so review performance after the change.';save()}}}
+    else if(x==='csv'){const rows=rowsOf(s).map(({r,days})=>[['Name',r.name],...metrics(P[pid],r,sum(days)).map(([k,v])=>[k,String(v).replace(/<[^>]+>/g,'')])]);if(!rows.length)msg='Nothing to export yet.';else{
+      const cell=v=>{let t=String(v);if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+      const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+[rows[0].map(c=>c[0]),...rows.map(r=>r.map(c=>c[1]))].map(r=>r.map(cell).join(',')).join('\n')],{type:'text/csv'}));l.download=pid+'-practice.csv';document.body.appendChild(l);l.click();l.remove()}}
+    else if(x==='gs')gsub=a;
+    else if(x==='gq'){(s.gq??={})[a]=+c;const g=GQ[+a];if(+c!==g[2]){const m=`${g[0]} Look in ${g[4]}.`;if(!s.missed.includes(m))s.missed.push(m)}save()}
+    else if(x==='glesson'){const t=`${GLEV[gl][0]}: ${GLEV[gl][2]}`;if(!s.notes.includes(t))s.notes+=(s.notes?'\n':'')+t;save();msg='Saved to Notes.'}
+  }else return;
+  const y=scrollY;render();scrollTo(0,d.nav||d.prac?0:y);
+});
+app.addEventListener('change',e=>{
+  const t=e.target,y=scrollY;
+  if(t.dataset.sel!==undefined)t.checked?sel.add(+t.dataset.sel):sel.delete(+t.dataset.sel);
+  else if(t.id==='range')range=+t.value;else if(t.id==='q')q=t.value;else if(t.id==='glab')gl=+t.value;else return;
+  render();scrollTo(0,y);
+});
+
+</script>
+<script>
+/* ================= working options, reports and pages ================= */
+const F=(id,label,cls='')=>`<button class="${cls}" data-flow="${id}">${label}</button>`;
+const RANGE=S('range','Date range','Yesterday|Last 7 days|Last 30 days|This month|Last month|Custom'),FMT=S('format','File format','CSV|Excel (.xlsx)'),
+ SCHED=S('sched','Schedule','Run once|Daily|Weekly|Monthly'),MAIL=T('email','Email to (practice only, nothing is sent)',{opt:1}),NAME=(l='Name')=>T('name',l);
+const report=(title,where,types,dims,mets,extra=[])=>({title,where,cta:'Run report',kind:'report',f:[NAME('Report name'),S('type','Report type',types),...extra,RANGE,M('dims','Breakdown by',dims),M('mets','Metrics',mets),FMT,SCHED,MAIL]});
+const make=(title,where,cta,f,list)=>({title,where,cta,f,list});
+
+/* reports: where each platform keeps them */
+const REPORTS={
+meta:report('Create custom report','Left menu > Ads Reporting > Create report','Pivot table|Line chart|Bar chart','Campaign|Ad set|Ad|Day|Age|Gender|Placement|Region','Amount spent|Results|Cost per result|Reach|Impressions|Frequency|CTR|CPM|ROAS'),
+google:report('Report editor','Campaigns menu > Insights and reports > Report editor','Table|Line chart|Bar chart|Pie chart','Campaign|Ad group|Keyword|Search term|Day|Device|Location','Impr.|Clicks|CTR|Avg. CPC|Cost|Conversions|Cost / conv.|Conv. value'),
+amazon:report('Report builder','Left menu > Measurement and reporting > Reporting','Search term|Targeting|Advertised product|Placement|Campaign|Budget|Purchased product','Summary|Daily|Campaign|Ad group|ASIN','Impressions|Clicks|CTR|CPC|Spend|Orders|Sales|ACOS|ROAS',[S('product','Ad product','Sponsored Products|Sponsored Brands|Display ads')]),
+flipkart:report('Download report','Left menu > Reports','Consolidated FSN|Campaign performance|Search term|Keyword|Placement performance','Campaign|Ad group|FSN|Day','Views|Clicks|CTR|Ad spend|Units sold|Revenue|ROI',[S('fk','Ad type','PLA|PCA')]),
+dv360:report('New offline report','Reports > Instant & offline > Offline reporting > New offline report','Standard|Inventory availability|Floodlight|Reach','Insertion order|Line item|Creative|Date|Device|Exchange|App/URL','Impressions|Clicks|CTR|Revenue|Total conversions|Viewability|Video completion rate'),
+ttd:report('New report','Top menu > Reports','Performance|Site list|Frequency|Creative|Data element|Geography','Campaign|Ad group|Creative|Day|Site|Device','Impressions|Clicks|CTR|Spend|CPM|CPA|Win rate|Viewability'),
+ga:report('Share or export this report','Reports > open a report > Share icon > Download file, or Library to schedule','Traffic acquisition|User acquisition|Events|Ecommerce purchases','Channel|Source / medium|Campaign|Device|Country|Date','Users|Sessions|Engagement rate|Key events|Total revenue')};
+
+/* every other option */
+const FL={
+ab:make('A/B test','Campaigns toolbar > A/B test','Schedule test',[NAME('Test name'),S('var','Variable','Creative|Audience|Placement|Custom'),S('metric','Winning metric','Cost per result|CTR|CPM'),N('days','Duration (days)')],'Tests'),
+view:make('Create a view','Campaigns > Create a view','Save view',[NAME('View name'),M('filters','Filters','Active ads|Had delivery|Spend above zero')],'Saved views'),
+score:make('Opportunity score','Top bar > Opportunity score','Mark as reviewed',[S('rec','Recommendation','Use Advantage+ audience|Add more creatives|Set up Conversions API|Combine similar ad sets'),S('do','Your decision','Apply|Dismiss')],'Reviewed recommendations'),
+publish:make('Review and publish','Top bar > Review and publish','Publish changes',[M('check','Checks before publishing','Budget|Dates|Audience|Tracking|URL|Creative')],'Publish log'),
+discard:make('Discard drafts','Top bar > Discard Drafts','Discard draft',[S('sure','This removes your unpublished form entries. Continue?','Yes, discard|No, keep')]),
+audience:make('Create audience','Audiences > Create audience','Create audience',[NAME('Audience name'),S('kind','Type','Custom: website visitors|Custom: customer list|Custom: video viewers|Lookalike|Saved audience'),S('window','Lookback window','7 days|30 days|90 days|180 days'),geo],'Audiences'),
+exclude:make('Account controls','Advertising settings','Save controls',[M('x','Exclude placements','Audience Network|Right column|Marketplace'),N('age','Minimum age')],'Saved controls'),
+pay:make('Payment settings','Billing and payments','Save',[S('method','Payment method (practice, never enter real details)','UPI (practice)|Card (practice)|Net banking (practice)'),N('limit','Account spending limit')],'Billing changes'),
+event:make('Set up event','Events Manager > Data sources','Send test event',[S('src','Source','Pixel (website)|Conversions API|App'),S('ev','Event','PageView|ViewContent|AddToCart|InitiateCheckout|Purchase|Lead'),T('url','Test page URL')],'Events tested'),
+tools:make('All tools','Left menu > All tools','Open',[S('tool','Tool','Creative Hub|Brand safety|Automated rules|Experiments|Media library')],'Recently used'),
+rule:make('Automated rule','Tools > Rules','Create rule',[NAME('Rule name'),S('if','Condition','CPA above limit|CTR below limit|Spend above limit|ROAS below limit'),N('val','Limit value'),S('then','Action','Pause|Increase budget 20%|Decrease budget 20%|Notify only'),S('freq','Check','Daily|Hourly')],'Rules'),
+help:make('Help','Help menu','Get help',[S('topic','Topic','Ads not delivering|Ad rejected|Billing|Tracking not firing|Reporting mismatch')],'Help requests'),
+reco:make('Recommendations','Campaigns > Recommendations','Save decision',[S('rec','Recommendation','Raise budget on limited campaigns|Add broad match keywords|Add more headlines|Fix conversion tracking'),S('do','Decision','Apply|Dismiss'),T('why','Your reason')],'Decisions'),
+asset:make('Add asset','Assets > +','Add asset',[S('kind','Asset type','Sitelink|Callout|Structured snippet|Image|Call|Lead form'),NAME('Text or asset name'),T('url','URL',{opt:1})],'Assets'),
+kw:make('Add keywords','Keywords > +','Add keywords',[S('kind','List','Search keywords|Negative keywords'),S('match','Match type','Broad|Phrase|Exact'),A('name','Keywords, one per line')],'Keywords'),
+terms:make('Search terms review','Insights and reports > Search terms','Apply action',[S('term','Search term','plumber salary|emergency plumber near me|plumbing course free|pipe leak repair'),S('do','Action','Add as exact keyword|Add as negative|No change')],'Search term actions'),
+conv:make('New conversion action','Goals > Conversions > New conversion action','Create',[NAME('Conversion name'),S('src','Source','Website|App|Phone calls|Import'),S('cat','Category','Purchase|Lead|Add to cart|Page view'),S('count','Count','One|Every'),N('window','Click window (days)')],'Conversion actions'),
+attr:make('Attribution settings','Goals > Measurement > Attribution','Save',[S('model','Model','Data-driven|Last click'),S('window','Lookback','30 days|60 days|90 days')],'Attribution changes'),
+planner:make('Keyword Planner','Tools > Planning > Keyword Planner','Get ideas',[T('name','Product or service'),geo,S('lang','Language','English|Hindi')],'Keyword plans'),
+library:make('Shared library','Tools > Shared library','Create list',[S('kind','Type','Negative keyword list|Audience list|Placement exclusion list|Shared budget'),NAME('List name')],'Lists'),
+data:make('Connect data source','Tools > Data manager','Connect (simulated)',[S('src','Source','Customer list upload|Analytics property|CRM|Merchant Center')],'Connections'),
+bulk:make('Bulk upload','Tools > Bulk actions > Uploads','Preview upload',[S('kind','Change','Edit budgets|Edit bids|Add keywords|Pause campaigns'),NAME('File name')],'Uploads'),
+users:make('Access and security','Admin > Access and security','Send practice invite',[T('name','Email (practice only)'),S('role','Access level','Read only|Standard|Admin')],'Users'),
+draft:make('Saved drafts','Drafts','Save draft note',[NAME('Draft name'),S('p','Product','Sponsored Products|Sponsored Brands|Display ads')],'Drafts'),
+store:make('Brand content','Brand content > Stores','Create',[S('kind','Content','Store page|Post|Image|Video'),NAME('Title')],'Content'),
+portfolio:make('Settings','Settings','Save',[S('kind','Setting','Portfolio|Account budget cap|Notification'),NAME('Name or value')],'Settings changes'),
+creative:make('Upload creative','Creatives > New','Submit for review',[NAME('Creative name'),S('size','Format','300x250|728x90|320x50|16:9 video|Audio spot'),T('url','Click URL')],'Creatives (status: In review)'),
+deal:make('Add inventory or deal','Inventory > My inventory > New','Save',[NAME('Deal name'),S('kind','Type','Private marketplace|Preferred deal|Programmatic guaranteed|Deal group'),N('cpm','CPM')],'Deals'),
+settings:make('Campaign settings','Campaign settings','Save settings',[S('kpi','KPI','CPM|Viewability|CPC|CPA|CPCV'),N('freq','Frequency cap per day'),geo],'Saved settings'),
+history:make('Change history','History','Filter history',[RANGE,S('kind','Change type','All|Budget|Bid|Targeting|Status')],'Searches'),
+resource:make('Add resource','Resources','Create',[S('kind','Type','Targeting template|Block list|Floodlight activity|Location list'),NAME()],'Resources'),
+prefs:make('Advertiser preferences','Preferences','Save preferences',[T('name','Domain'),S('click','Click attribution window','1 day|7 days|14 days|30 days'),S('view','View attribution window','1 day|7 days|14 days')],'Saved preferences'),
+integ:make('Measurement integration','Measurement Integrations','Enable (simulated)',[S('kind','Integration','Viewability|Brand safety|Fraud detection|Offline sales')],'Integrations'),
+lift:make('Brand lift study','Brand Lift > New study','Request study',[NAME('Study name'),S('q','Metric','Awareness|Ad recall|Consideration|Purchase intent'),N('budget','Study media budget')],'Studies'),
+bidlist:make('Libraries','Top menu > Libraries','Create',[S('kind','Library','Bid list|Site list|Deal group|Audience|Creative'),NAME()],'Library items'),
+learn:make('Learn','Top menu > Learn','Open lesson',[S('t','Topic','Bidding basics|Kokai overview|Pacing|Measurement')],'Lessons opened'),
+dash:make('Dashboard filters','Dashboard','Apply',[RANGE,S('t','Ad type','All|PLA|PCA')],'Applied filters'),
+compare:make('Add comparison','Home or Reports > Add comparison','Apply comparison',[S('dim','Dimension','Device category|Country|Default channel group|New or returning'),T('name','Value')],'Comparisons'),
+explore:make('New exploration','Explore > + Blank or template','Create exploration',[NAME('Exploration name'),S('tech','Technique','Free form|Funnel exploration|Path exploration|Segment overlap|Cohort'),M('dims','Dimensions','Channel|Device|Country|Landing page'),M('mets','Metrics','Users|Sessions|Key events|Revenue')],'Explorations'),
+stream:make('Add data stream','Admin > Data collection and modification > Data streams','Add stream',[S('kind','Platform','Web|Android app|iOS app'),NAME('Stream name'),T('url','Website URL',{opt:1})],'Streams'),
+gevent:make('Create event or key event','Admin > Data display > Events','Save',[NAME('Event name'),S('key','Mark as key event','Yes|No')],'Events'),
+glink:make('Product link','Admin > Product links','Link (simulated)',[S('p','Product','Google Ads|Search Console|Display & Video 360|BigQuery')],'Links'),
+retain:make('Data retention','Admin > Data collection and modification > Data retention','Save',[S('r','Event data retention','2 months|14 months')],'Retention changes')};
+
+const PAGES={
+'Account overview':['report','help'],'Ads Reporting':['report'],'Audiences':['audience'],'Advertising settings':['exclude','rule'],'Billing & payments':['pay'],'Events Manager':['event'],'All tools':['tools','rule'],'Help':['help'],
+'Overview':['report'],'Recommendations':['reco'],'Insights and reports':['report','terms'],'Assets':['asset'],'Keywords':['kw','terms'],'Conversions':['conv'],'Measurement':['attr'],'Keyword Planner':['planner'],'Shared library':['library'],'Data manager':['data'],'Bulk actions':['bulk','rule'],'Billing':['pay'],'Admin':['users'],
+'Drafts':['draft'],'Measurement and reporting':['report'],'Brand content':['store'],'Settings':['portfolio','users'],
+'Dashboard':['dash','report'],'Reports':['report'],'Creatives':['creative'],'Payments':['pay'],
+'Inventory':['deal'],'Campaign settings':['settings'],'History':['history'],'Resources':['resource'],
+'Preferences':['prefs'],'RTB Ad Groups':['rule','report'],'Measurement Integrations':['integ'],'Brand Lift':['lift'],'Libraries':['bidlist'],'Tools':['rule','bulk'],'Learn':['learn']};
+const GACTS={Home:['compare','report'],Reports:['report','compare'],Explore:['explore','report'],Advertising:['attr','report'],Admin:['stream','gevent','glink','retain','users']};
+NAV.dv360[0][1].splice(1,0,'Reports');
+NAV.ttd.push(['Top menu',['Libraries','Reports','Tools','Learn']]);
+INFO['Libraries']='Reusable lists, audiences and creatives.';INFO['Tools']='Bulk edits and automation.';INFO['Learn']='Training material.';INFO['Reports']='Build, run and schedule reports.';
+
+let flow=null,fv={},fdone=false,colsel=null,brk='';
+const def=id=>id==='report'?REPORTS[pid]:FL[id];
+const lists=()=>(st(pid).items??={});
+const BRK={Gender:[['Male',.55],['Female',.42],['Unknown',.03]],'Time of day':[['Morning',.24],['Afternoon',.3],['Evening',.36],['Night',.1]],'City tier':[['Tier 1',.52],['Tier 2',.31],['Tier 3',.17]],Device:[['Mobile',.72],['Desktop',.23],['Tablet',.05]],Age:[['18-24',.3],['25-44',.52],['45+',.18]],Placement:[['Feed or top',.5],['Video or rest',.3],['Other',.2]]};
+const part=(d,f)=>({d:d.d,spend:d.spend*f,impr:Math.round(d.impr*f),clicks:Math.round(d.clicks*f),conv:Math.round(d.conv*f),rev:d.rev*f});
+
+function fieldF(f){
+  const x=fv[f.k];
+  if(f.t==='M')return `<label class="f">${esc(f.l)}</label><div class="chips">${f.o.map(o=>`<label><input type="checkbox" data-f="${f.k}" value="${esc(o)}" ${(x||[]).includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}</div>`;
+  const c=f.t==='S'?`<select data-f="${f.k}"><option value="">Select…</option>${f.o.map(o=>`<option ${x===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`:f.t==='A'?`<textarea data-f="${f.k}">${esc(x)}</textarea>`:`<input data-f="${f.k}" type="${f.t==='N'?'number':f.t==='D'?'date':'text'}" value="${esc(x)}">`;
+  return `<label class="f">${esc(f.l)}${f.opt?' (optional)':''}</label>${c}`;
+}
+function sample(){
+  const want=fv.mets||[],dims=fv.dims||[],runs=st(pid).runs||[];
+  const rows=runs.length&&pid!=='ga'?runs.map(r=>r.name):['Sample row 1','Sample row 2','Sample row 3'];
+  return `<div class="panel scroll"><table class="grid-t"><tr><th>${esc(dims[0]||'Row')}</th>${want.map(m=>`<th>${esc(m)}</th>`).join('')}</tr>${rows.map((n,i)=>`<tr><td>${esc(n)}</td>${want.map((m,j)=>`<td>${/CTR|rate|ACOS|Viewability/.test(m)?((i+j)%5+1.2).toFixed(2)+'%':(i+2)*(j+3)*137}</td>`).join('')}</tr>`).join('')}</table><p class="mut">Sample figures only.</p></div>`;
+}
+function flowView(){
+  if(flow==='cols'){const all=metrics(P[pid],null,sum([])).map(m=>m[0]);return `${U2('close','← Back')}<h2>Customise columns</h2><div class="coach">Where: table toolbar > Columns</div><div class="panel"><div class="chips">${all.map(n=>`<label><input type="checkbox" data-col="${esc(n)}" ${!colsel||colsel.has(n)?'checked':''}> ${esc(n)}</label>`).join('')}</div><p>${U2('close','Apply','pri')} ${U2('allcols','Reset')}</p></div>`}
+  if(flow==='brk')return `${U2('close','← Back')}<h2>Breakdown</h2><div class="coach">Where: table toolbar > ${pid==='dv360'?'Segment by':'Breakdown'}</div><div class="panel">${['None','Day','Device','Age','Placement','Gender','Time of day','City tier'].map(n=>U2('brk:'+n,n,brk===(n==='None'?'':n)?'on':'')).join(' ')}</div>`;
+  if(flow==='export')return `${U2('close','← Back')}<h2>Export table</h2><div class="coach">Where: table toolbar > ${pid==='dv360'?'Download icon':'Export / Download'}</div><div class="panel">${fieldF(FMT)}${fieldF(M('opt','Include','Totals row|Current columns|Current breakdown'))}<p>${U2('doexport','Export','pri')}</p>${fdone?`<p class="ok">Export prepared (simulated).</p><button data-x="csv">Download practice CSV (optional)</button>`:''}</div>`;
+  if(flow==='editb'){const r=st(pid).runs[[...sel][0]];return `${U2('close','← Back')}<h2>Edit budget: ${esc(r.name)}</h2><div class="panel">${fieldF(N('nb',pid==='ttd'?'New daily spend cap':'New budget'))}<p>${U2('dobudget','Save','pri')}</p></div>`}
+  const d=def(flow),saved=lists()[flow]||[];
+  return `${U2('close','← Back')}<h2>${d.title}</h2><div class="coach"><b>Where on the real platform:</b> ${d.where}<br><span class="mut">Menu names can differ by account and change over time.</span></div>
+  <div class="panel">${d.f.map(fieldF).join('')}<p>${U2('run',d.cta,'pri')}</p>${msg?`<p class="${fdone?'ok':'bad'}">${esc(msg)}</p>`:''}</div>
+  ${fdone&&d.kind==='report'?sample():''}
+  ${saved.length?`<h3>${d.kind==='report'?'Saved reports':d.list||'Saved'}</h3>${saved.map((x,i)=>`<div class="panel row"><span style="flex:1">${esc(x)}</span>${U2('del:'+i,'Delete')}</div>`).join('')}`:''}`;
+}
+const U2=(x,l,cls='')=>`<button class="${cls}" data-run="${x}">${l}</button>`;
+function pageView(){
+  return `<h2>${esc(page)}</h2><p class="mut">${INFO[page]||''}</p><div class="tools">${(PAGES[page]||[]).map((id,i)=>F(id,def(id).title,i?'':'pri')).join('')}</div>${(PAGES[page]||[]).map(id=>{const l=lists()[id]||[];return l.length?`<h3>${def(id).list||'Saved reports'}</h3>${l.map(x=>`<div class="panel">${esc(x)}</div>`).join('')}`:''}).join('')||'<div class="panel mut">Nothing here yet. Use a button to practise.</div>'}`;
+}
+function openFlow(id){flow=id;fv={};fdone=false;msg='';menu=false;if(id==='editb'){const r=sel.size===1&&st(pid).runs[[...sel][0]];if(!r||!r.v){flow=null;msg='Tick exactly one campaign first.'}}}
+function places(){
+  const out=[];
+  if(pid==='ga')for(const [pg,ids] of Object.entries(GACTS))ids.forEach(id=>out.push({t:def(id).title,w:def(id).where,id}));
+  else for(const [,items] of NAV[pid])for(const i of items){const n=i.replace('*','');(PAGES[n]||[]).forEach(id=>out.push({t:def(id).title+' · '+n,w:def(id).where,id}))}
+  if(pid!=='ga')out.push({t:'Columns',w:'Table toolbar',id:'cols'},{t:'Breakdown / Segment',w:'Table toolbar',id:'brk'},{t:'Export / Download',w:'Table toolbar',id:'export'});
+  return out;
+}
+const baseRender=render;
+render=function(){
+  baseRender();
+  if(!pid)return;
+  const main=app.querySelector('main');
+  if(flow)main.innerHTML=flowView();
+  else if(pid!=='ga'&&page&&tab==='manage')main.innerHTML=(msg?`<div class="coach">${esc(msg)}</div>`:'')+pageView();
+  else if(pid==='ga'&&!page)main.insertAdjacentHTML('afterbegin',`<div class="tools">${GACTS[gpage].map(id=>F(id,def(id).title)).join('')}</div>`);
+  else if(pid!=='ga'&&tab==='manage'){const bar=main.querySelectorAll('.tools');if(bar.length)bar[bar.length-1].insertAdjacentHTML('beforeend',F('report','Reports ▾'))}
+  if(flow)app.querySelector('.shell').classList.remove('open');
+  app.querySelector('.srch').outerHTML=`<input id="find" class="srch" placeholder="Search pages and tools" autocomplete="off" aria-label="Search pages and tools">`;
+  app.querySelector('.top').insertAdjacentHTML('afterend','<div id="found"></div>');
+};
+app.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='find'){const s=t.value.trim().toLowerCase();labRoot().getElementById('found').innerHTML=s?places().filter(x=>(x.t+' '+x.w).toLowerCase().includes(s)).slice(0,8).map(x=>`<button data-flow="${x.id}"><b>${esc(x.t)}</b><br><span class="mut">${esc(x.w)}</span></button>`).join('')||'<p class="mut">No match.</p>':'';return}
+  const k=t.dataset.f;if(!k)return;
+  if(t.type==='checkbox'){const set=new Set(fv[k]||[]);t.checked?set.add(t.value):set.delete(t.value);fv[k]=[...set]}else fv[k]=t.value;
+});
+app.addEventListener('change',e=>{
+  const n=e.target.dataset.col;if(n===undefined)return;
+  colsel??=new Set(metrics(P[pid],null,sum([])).map(m=>m[0]));e.target.checked?colsel.add(n):colsel.delete(n);
+});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('go' in d){flow=null;colsel=null;brk='';byDay=false;render();return}
+  if(d.nav||d.prac||d.step!==undefined||d.act==='create'){flow=null;render();return}
+  if(d.flow){openFlow(d.flow);render();scrollTo(0,0);return}
+  if(!d.run)return;
+  const [x,a]=d.run.split(':'),s=st(pid);
+  if(x==='close'){flow=null;msg=''}
+  else if(x==='allcols')colsel=null;
+  else if(x==='brk'){brk=a==='None'?'':a;byDay=brk==='Day';flow=null}
+  else if(x==='doexport'){if(!fv.format){alert('Select a file format.');return}fdone=true}
+  else if(x==='dobudget'){const n=+fv.nb,r=s.runs[[...sel][0]];if(!(n>0))return;r.v[pid==='ttd'?'cap':'budget']=n;r.days=deliver(P[pid],r.v,r.pct);save();flow=null;msg='Budget saved. Large jumps can unsettle delivery, so review performance after the change.'}
+  else if(x==='del'){lists()[flow].splice(+a,1);save()}
+  else if(x==='run'){const def_=def(flow),miss=def_.f.filter(f=>!f.opt&&empty(fv[f.k]));
+    if(miss.length){fdone=false;msg='Fill in: '+miss.map(f=>f.l).join(', ')}
+    else{fdone=true;msg=def_.kind==='report'?`Report ready (simulated)${fv.sched!=='Run once'?', scheduled '+fv.sched.toLowerCase():''}.`:'Done (simulated).';
+      if(flow==='discard'){if(fv.sure.startsWith('Yes')){s.draft={};msg='Draft discarded.'}else msg='Draft kept.'}
+      else{(lists()[flow]??=[]).push(def_.f.map(f=>[].concat(fv[f.k]||[]).join(', ')).filter(Boolean).join(' · '))}save()}}
+  const y=scrollY;render();scrollTo(0,x==='run'||x==='doexport'?y:0);
+});
+render();
+
+/* ---------- extra key metrics (simulated) + memory guide ---------- */
+const baseMetrics=metrics;
+metrics=function(p,r,t){
+  let h=0;for(const c of (r?r.name:'total'))h=(h*31+c.charCodeAt(0))%97;
+  const k=r?h/97:.5,I=t.impr,C=t.clicks,N=t.conv,S=t.spend,
+    pc=x=>(100*x).toFixed(1)+'%',nu=x=>Math.round(x),money=x=>fmt(p.cur,Math.round(x*100)/100),q=(a,b)=>I?a+k*b:0,sh=(a,b)=>I?pc(q(a,b)):'—',
+    freq=(1.6+k*2).toFixed(2),reach=nu(I/(1.6+k*2)),cvr=['Conv. rate',pc(div(N,C))];
+  const is=q(.45,.35),view=q(.55,.25);
+  const more={
+    google:[['Search impr. share',sh(.45,.35)],['Search lost IS (budget)',I?pc((1-is)*.4):'—'],['Search lost IS (rank)',I?pc((1-is)*.6):'—'],['Search top IS',I?pc(is*.75):'—'],['Search abs. top IS',I?pc(is*.4):'—'],['Impr. (Top) %',sh(.55,.3)],['Impr. (Abs. Top) %',sh(.2,.25)],['Quality Score',I?nu(5+k*4)+'/10':'—'],cvr,['Conv. value',money(t.rev)],['Avg. CPM',money(1000*div(S,I))]],
+    meta:[['Frequency',freq],['Link clicks',nu(C*.8)],['Link CTR',pc(div(C*.8,I))],['CPC (link)',money(div(S,C*.8))],['Landing page views',nu(C*.65)],['Hook rate',sh(.18,.2)],['Hold rate',sh(.05,.1)],cvr,['Conv. value',money(t.rev)]],
+    amazon:[cvr,['Top-of-search IS',sh(.08,.3)],['TACOS',t.rev?pc(S/(t.rev*(1.6+k))):'—'],['New-to-brand orders',nu(N*(.3+k*.3))],['Detail page views',nu(C*.9)],['Add to cart',nu(N*2.4)]],
+    flipkart:[cvr,['CPM',money(1000*div(S,I))],['Direct units',nu(N*.7)],['Indirect units',N-nu(N*.7)],['Add to cart',nu(N*2.6)],['ACOS',t.rev?pc(S/t.rev):'—']],
+    dv360:[['Unique reach',reach],['Frequency',freq],['Measurable impr.',nu(I*.94)],['Viewable impr.',nu(I*.94*view)],['Active View % viewable',I?pc(view):'—'],['vCPM',money(1000*div(S,I*.94*view))],['Video completion rate',sh(.55,.3)],['Post-click conv.',nu(N*.6)],['Post-view conv.',N-nu(N*.6)],['Invalid traffic %',sh(.005,.015)]],
+    ttd:[['Impressions',I],['Clicks',C],['Conversions',N],cvr,['ROAS',div(t.rev,S).toFixed(2)],['Win rate',sh(.08,.2)],['Viewability',I?pc(view):'—'],['Unique reach',reach],['Frequency',freq],['Video completion rate',sh(.55,.3)]]
+  }[pid]||[];
+  return baseMetrics(p,r,t).concat(more);
+};
+/* ---------- reference campaigns ---------- */
+const WHY={
+meta:['Prospecting: broad audience, optimised for purchases.','Retargeting: warm cart users, smaller budget, cost goal.','Awareness: reach for a local launch, not sales. Starts paused.'],
+google:['Brand search: capture people already looking for you.','Lead search: urgent intent, negatives block job seekers.','Performance Max: scale sales across inventory with a ROAS target.'],
+amazon:['Auto targeting: discover search terms.','Manual exact: bid on proven terms.','Sponsored Display: win back product viewers.'],
+flipkart:['Smart ROI: efficiency for a product listing.','Top of search: visibility in a competitive category.','PCA: build awareness for a brand.'],
+dv360:['Open-market reach with a viewability focus.','Guaranteed video: reserved inventory and delivery.','Remarketing to site visitors.'],
+ttd:['First-party seed: find people like your customers.','CTV: household reach on TV screens.','Retargeting judged on return on ad spend.']};
+const refs=()=>{const s={runs:[],missed:[],notes:'',draft:{},best:{}};loadSample(s);return s.runs};
+function addRefs(){
+  const m=labRoot().querySelector('#app main');
+  if(!m||!WHY[pid]||flow||m.querySelector('.refs'))return;
+  m.insertAdjacentHTML('beforeend',`<details class="panel refs"><summary><b>Reference campaigns (3)</b></summary>${refs().map((r,i)=>`<h3>${esc(r.name)}</h3><p>${WHY[pid][i]}</p><ul>${Object.entries(r.v).filter(([k,v])=>k!=='cname'&&String(v)).map(([k,v])=>`<li>${esc(({gname:'group name',pixelEvent:'conversion event',geo:'location',cpc:'CPC bid',tos:'top of search %',iotype:'IO type',kpi:'goal KPI',io:'insertion order'})[k]||k)}: ${esc([].concat(v).join(', '))}</li>`).join('')}</ul><button class="link" data-ref="${i}">Copy to my table</button>`).join('')}</details>`);
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-ref]');if(!b)return;
+  const r=refs()[+b.dataset.ref];r.name+=' (practice)';st(pid).runs.push(r);save();b.textContent='Copied';b.disabled=true;
+  msg='Copied. Open the campaigns table, tick it, then edit the budget or segment it.';
+});
+app.addEventListener('click',addRefs);app.addEventListener('change',addRefs);
+
+/* ---------- study notes ---------- */
+const NOTES={
+google:[['Search impr. share','impressions ÷ eligible impressions','Low? See which lost IS is bigger'],['Search lost IS (budget)','share missed for lack of budget','Raise budget or narrow targeting'],['Search lost IS (rank)','share missed due to Ad Rank','Improve ads, landing page or bid'],['Impr. (Top) %','share of your impressions above organic results','Placement, not share of market'],['Impr. (Abs. Top) %','share of your impressions in the first ad slot','Matters for brand terms'],['Search top / abs. top IS','top impressions won ÷ eligible','Room to appear higher'],['Quality Score','1–10 keyword diagnostic','Check relevance and landing page'],['CTR, Avg. CPC, Conv. rate, Cost/conv.','clicks÷impr, cost÷clicks, conv÷clicks, cost÷conv','Read together']],
+dv360:[['% measurable','measurable ÷ eligible impressions','Low means viewability data is thin'],['% viewable','viewable ÷ measurable impressions','Compare by site and exchange'],['Viewable rule','50% of the ad in view for 1s (display) or 2s (video)','Basis of viewability'],['vCPM','cost ÷ viewable impressions × 1000','Price of seen impressions'],['Reach and frequency','people reached; average exposures','Watch over-frequency'],['Video completion rate','completes ÷ video starts','Creative and inventory quality'],['Post-click / post-view conv.','after a click / after only seeing','Do not treat as equal'],['Invalid traffic %','bot or non-human share','Review sites and exchanges']],
+meta:[['Reach / Frequency','people; impressions ÷ reach','Rising frequency + falling CTR: fatigue'],['CPM','cost per 1,000 impressions','Auction price'],['Link CTR / CPC','link clicks ÷ impr; cost ÷ link clicks','Creative pull'],['Landing page views','clicks where the page loaded','Gap means slow page or tracking'],['Hook rate / Hold rate','custom ratios: early views and longer views ÷ impr','Video opening and body'],['Cost per result, ROAS','cost ÷ results; value ÷ cost','Check attribution setting']],
+amazon:[['ACOS','ad spend ÷ ad sales','Lower is more efficient'],['ROAS','ad sales ÷ ad spend','Inverse of ACOS'],['TACOS','ad spend ÷ total sales','Dependence on ads'],['CTR / Conv. rate','clicks ÷ impr; orders ÷ clicks','Listing image; price and reviews'],['Top-of-search IS','share of top-slot impressions','Visibility on key terms'],['New-to-brand','orders from first-time brand buyers (12 months)','Growth, not repeat sales']],
+flipkart:[['Views / CTR','impressions; clicks ÷ views','Title, image, price'],['Conv. rate','units ÷ clicks','Reviews, stock, price'],['ROI','revenue ÷ ad spend','Compare with margin'],['Direct / Indirect units','advertised product / other products','Judge product fit'],['CPC','spend ÷ clicks','Bid pressure']],
+ttd:[['Win rate','impressions won ÷ bids','Low: bid or targeting too tight'],['CPM / CPC / CPA','cost per 1,000, click, conversion','Efficiency'],['Viewability','viewable ÷ measurable','Supply quality'],['Reach / Frequency','unique users; exposures each','Check frequency cap'],['Video completion rate','completes ÷ starts','CTV and video quality'],['ROAS','revenue ÷ spend','Retargeting can flatter it']],
+ga:[['Users / Sessions','people / visits','Do not mix them'],['Engagement rate','engaged sessions ÷ sessions','Over 10s, a key event, or 2+ views'],['Bounce rate','1 − engagement rate','Landing page fit'],['Key events','actions marked as important','Confirm they fire once'],['Source / medium','where traffic came from','Check UTM tags'],['Total revenue','purchase, subscription and ad revenue','Reconcile with backend']]};
+const SRC={google:['https://support.google.com/google-ads/answer/7501826','https://support.google.com/google-ads/answer/2497703'],dv360:['https://support.google.com/displayvideo/table/3187025','https://support.google.com/admanager/answer/6233478','https://support.google.com/google-ads/answer/7029393']};
+function studyNotes(){
+  const m=labRoot().querySelector('#app main');if(!m||!NOTES[pid])return;
+  const front=flow==='report'||/report|note/i.test(page||'')||tab==='notes'||(pid==='ga'&&gpage==='Reports');
+  m.querySelectorAll('.kguide').forEach(x=>x.remove());
+  if(flow&&flow!=='report')return;
+  m.insertAdjacentHTML(front?'afterbegin':'beforeend',`<details class="panel kguide" ${front?'open':''}><summary><b>Study notes: metrics to remember</b></summary><ul>${NOTES[pid].map(([n,d,c])=>`<li><b>${n}</b>: ${d}. <span class="mut">${c}.</span></li>`).join('')}</ul><p class="mut">${SRC[pid]?'Checked in part against: '+SRC[pid].map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">source ${i+1}</a>`).join(', '):'From general knowledge, not checked against the official help pages.'}</p></details>`);
+}
+app.addEventListener('click',studyNotes);app.addEventListener('change',studyNotes);
+
+</script>
+</body></html>
